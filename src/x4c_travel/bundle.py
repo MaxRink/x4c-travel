@@ -185,15 +185,18 @@ def _validate_item(item: Mapping, *, asset_by_id: dict[bytes, Asset]) -> None:
         _require(item["status"] != "withdrawn", "withdrawn item cannot show a symbol")
         _require(item["reviewed"], "symbol requires reviewed=true")
         _require(item["authority"] in {"conditional-static", "pilot"}, "symbol authority is too weak")
-        if item["kind"] in {"synthetic", "itinerary", "book-link", "app-only", "rotating", "interrail-mobile", "bonus-proof", "request"}:
+        if item["kind"] in {"itinerary", "book-link", "app-only", "rotating", "interrail-mobile", "bonus-proof", "request"}:
             raise BundleError(f"{item['kind']} cannot carry a symbol in v1")
         if item["kind"] == "bc100-bound":
             _require(item["authority"] == "pilot", "bc100 symbol only in pilot mode")
         if item["kind"] in {"boarding", "event"}:
             _require(item["authority"] == "conditional-static", "admission symbol needs conditional-static")
-        if item["kind"] == "voucher":
-            _require(item["authority"] == "conditional-static", "voucher symbol needs conditional-static")
-        _require(item["sensitivity"] in {"personal", "bearer"}, "symbol sensitivity mismatch")
+        if item["kind"] in {"voucher", "synthetic"}:
+            _require(item["authority"] == "conditional-static", f"{item['kind']} symbol needs conditional-static")
+        allowed_sensitivity = {"personal", "bearer"}
+        if item["kind"] == "synthetic":
+            allowed_sensitivity.add("public")
+        _require(item["sensitivity"] in allowed_sensitivity, "symbol sensitivity mismatch")
 
 
 def validate_manifest(manifest: Mapping, assets: Mapping[bytes, Asset]) -> None:
@@ -476,10 +479,10 @@ def synthetic_assets(generation: int = 1) -> tuple[dict, list[Asset]]:
             {
                 "id": ITEM,
                 "rev": generation,
-                "kind": "personal-id",
+                "kind": "synthetic",
                 "source": "synthetic",
-                "authority": "pilot",
-                "sensitivity": "personal",
+                "authority": "conditional-static",
+                "sensitivity": "public",
                 "status": "available",
                 "checked": 1_766_000_000,
                 "start": None,

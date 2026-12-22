@@ -73,30 +73,18 @@ def main() -> None:
     )
 
     optical = _optical()
-    az_case = optical.get("aztec-portrait")
-    if az_case:
-        symbol_frame = (ROOT / "fixtures" / "optical" / "aztec-portrait.pbm").read_bytes()
-        # P4 header is "P4\n480 800\n"; the packed body follows it.
-        symbol_bytes = symbol_frame.split(b"\n", 2)[2]
-        assert len(symbol_bytes) == bundle.FRAME_BYTES
-    else:
-        symbol_bytes = bytes(bundle.FRAME_BYTES)
 
+    # Bundles use a stdlib-only, non-blank synthetic test pattern so they are
+    # reproducible without optional optical packages. Optical PBMs are separate.
     root, assets = bundle.synthetic_assets(1)
-    # Replace the placeholder bar with the synthetic optical frame.
-    assets = [a for a in assets if a.role != "symbol"]
-    assets.append(bundle.Asset(bundle.FRAME, bundle.ITEM, "symbol", 480, 800, symbol_bytes))
     data = bundle.build_bundle(root, assets, KEY)
     (ROOT / "fixtures" / "bundles" / "synthetic-g1.x4ct").write_bytes(data)
 
     root2, assets2 = bundle.synthetic_assets(2)
-    assets2 = [a for a in assets2 if a.role != "symbol"]
-    # Generation 2 uses a different synthetic frame; the item revision advances.
-    alt = bytearray(symbol_bytes)
-    alt[-1] ^= 0xFF
-    assets2.append(bundle.Asset(bundle.FRAME_ALT, bundle.ITEM, "symbol", 480, 800, bytes(alt)))
-    # The view must point at the new asset.
-    root2["items"][0]["views"] = [bundle.DETAILS, bundle.FRAME_ALT]
+    alt = bytearray(assets2[1].data)
+    alt[0:64] = b"\x00" * 64
+    alt[8:72] = b"\xff" * 64
+    assets2[1] = bundle.Asset(bundle.FRAME, bundle.ITEM, "symbol", 480, 800, bytes(alt))
     root2["items"][0]["rev"] = 2
     data2 = bundle.build_bundle(root2, assets2, KEY)
     (ROOT / "fixtures" / "bundles" / "synthetic-g2.x4ct").write_bytes(data2)
