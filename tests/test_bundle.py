@@ -50,6 +50,13 @@ class TestBundle(unittest.TestCase):
         with self.assertRaises(bundle.BundleError):
             bundle.build_bundle(root, assets, KEY)
 
+    def test_boolean_schema_rejected(self):
+        root, assets = bundle.synthetic_assets(1)
+        root["v"] = True
+        by_id = {asset.id: asset for asset in assets}
+        with self.assertRaises(bundle.BundleError):
+            bundle.validate_manifest(root, by_id)
+
     def test_unknown_key_rejected(self):
         root, assets = bundle.synthetic_assets(1)
         root["extra"] = 1

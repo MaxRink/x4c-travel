@@ -231,7 +231,12 @@ def validate_manifest(manifest: Mapping, assets: Mapping[bytes, Asset]) -> None:
     """Validate a decoded manifest and its exact asset bytes."""
     _require(isinstance(manifest, dict), "manifest must be a map")
     _require(set(manifest) == ROOT_KEYS, f"root keys must be exactly {sorted(ROOT_KEYS)}")
-    _require(manifest["v"] == SCHEMA, "unsupported schema")
+    _require(
+        isinstance(manifest["v"], int)
+        and not isinstance(manifest["v"], bool)
+        and manifest["v"] == SCHEMA,
+        "unsupported schema",
+    )
     _id(manifest["sender"], "sender")
     _id(manifest["recipient"], "recipient")
     _uint(manifest["generation"], "generation", positive=True)
