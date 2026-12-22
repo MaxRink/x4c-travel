@@ -81,15 +81,24 @@ reviewed content digest and the exact item ID; sender input never grants it.
 | --- | --- | --- | --- |
 | `synthetic` | `details` or `conditional-static` | Only with `conditional-static` + `reviewed=true` | Test fixtures only; never shown as a real credential. |
 | `itinerary`, `book-link` | `details` | No | Local details, no admission claim. |
-| `app-only`, `rotating`, `payer` | `issuer-only` | No | Reject symbol import in v1; show official-action prompt. |
+| `app-only`, `rotating`, `payer` | `issuer-only` | No | Reject symbol import in v1 and omit the item from the reader; the official action stays on the phone. |
 | `interrail-mobile` | `issuer-only` | No in normal catalog | Rail Planner original; W38 preview is separate. |
 | `bonus-proof`, `voucher`, `request` | `details` or `conditional-static` | Details only unless explicitly reviewed | Never persistent; short reveal only for a reviewed static asset. |
 | `boarding`, `event` | `details` or `conditional-static` | Allowed only with `conditional-static` | Short reveal only; never persistent. |
 | `personal-id` | `conditional-static` or `pilot` | Allowed after review | Persistent only with local consent and policy pass. |
-| `bc100-bound` | `issuer-only` or `pilot` | Only `pilot` after written issuer check | Copy label; original remains required; no autonomous validity. |
+| `bc100-bound` | `issuer-only` or `pilot` | Only `pilot` after written issuer check | Omit unless a self-contained details card exists; the original remains the credential and no validity is claimed. |
 
 `payer` is **rejected** by the v1 importer, not merely hidden. A code that
 authorizes spending is not display material.
+
+### No action prompts on the reader
+
+A details text asset or `label` MUST NOT tell the reader to use a phone or app,
+and MUST NOT say an official app, original or phone is required or missing.
+Unsupported items are omitted silently; the publisher does not turn the reader
+into a notification surface for actions it cannot take. Permitted text is
+self-contained content plus source/freshness labels such as `Checked 12:40`.
+The importer MUST reject or drop offending text rather than render it.
 
 ## 5. Asset descriptor
 
