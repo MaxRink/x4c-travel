@@ -1,0 +1,22 @@
+rank|id|use|class|market|instrument|setup|network|limit_or_failure|fallback|proof
+1|CARD|spend|B|DE CN|Physical chip and contactless card|Enable foreign use and know PIN|Merchant authorization varies|Terminal declines or asks for insertion|Second issuer then cash|Y1 Y2
+2|CASH|spend|B|DE CN|Cash in local currency|Prepare small denominations|None|Cashless service|CARD|Y2
+3|TRANSIT|spend|B|CN|Local transit or BEIJING PASS|Check balance and refund|Operator infrastructure|Limited routes and shops|CARD or staffed counter|Y3 Y6
+4|PASSIVE|spend|B|issuer markets|Swatch Pay or supported passive ring|Provision eligible issuer|Merchant authorization varies|Insertion or re-provisioning|CARD|Y14 Y15 Y16 Y22
+5|WEAR|spend|C|issuer markets|Google Wallet Wear OS|Add card to watch separately|Watch validation may recur|Watch battery flat or revalidation required|CARD|Y9
+5|APPLE|spend|C|issuer markets|Apple Watch|Provision watch and enable wrist security|Merchant authorization varies|Needs charged watch and valid token|CARD|Y11 Y21
+5|GARMIN|spend|C|issuer markets|Garmin Pay|Provision supported bank|Merchant authorization varies|Unlock after removal or 24 hours on cited model|CARD|Y10
+6|ALI|spend|C|CN|Supported Alipay wearable|Bind mainland-supported device and funding|Watch can be offline at supported acceptance point|Daily cap or incompatible account or QR sticker only|CASH|Y7 P1
+6|WEIXIN|spend|C|CN|Supported Weixin wearable|Check mainland account and bind device|Watch can be offline at supported acceptance point|Account region or cap|CASH|P8 P9
+7|ECNY|spend|B|CN|Physical digital yuan wallet|Check visitor issuance and load|Depends on supported terminal|Issuance or reload unavailable|CASH|Y4 Y5
+8|STORE|spend|A|DE|Eligible prepaid merchant voucher|Import allowed original and confirm display|POS may require issuer backend|Screen acceptance or PIN unknown|Print where accepted or CARD|Y17 Y18
+9|PALM|spend|D|CN|Participating biometric terminal|Optional eligible enrollment only|Dedicated live acceptance assumed|Rare and privacy sensitive|CASH|Y20
+10|SHOPQR|spend|E|CN|Customer scans merchant code|Official wallet|Usually required|No camera or app on X4C|CASH|P20 H1
+10|PAYERCODE|spend|E|CN|Phone wallet payer code|Issuer app only|Varies|Never replay a cached code|ALI WEIXIN or CASH|P1 P5 Y8
+10|PIXEL|spend|E|issuer markets|Pixel NFC|Configured Wallet|Varies|No powered-off retail guarantee|CARD|Y13
+1|METRO|ride|B|CN|Beijing or Shanghai contactless gate|Check supported card and use same credential on exit|Transit operator infrastructure|Tap or authorization failed|Service desk|Y3 Y4
+1|DBVALUE|discount|A|DE|Permitted original DB voucher|Verify product and redemption channel|Merchant validation varies|Barcode alone may not suffice|Original or service desk|N8
+2|DBFOOD|discount|E|DE|BahnBonus 30 percent or free drink|App status and available allowance|App and issuer may be needed|Inactive or already used|CARD|N2 N4 N6 Y19
+1|REQUEST|receive|D|eligible markets|PayPal Revolut Wise or authorized collection link|Verified provider link|Counterparty normally online|Scan is not payment confirmation|Reconcile via issuer|P14 P15 P19
+2|SEPA|receive|D|EU|EPC QR or allowed Wero request|Validate beneficiary and expiry|Payer bank and app|Only payment initiation|Bank confirmation|P16 P17
+3|CHECKOUT|receive|D|merchant markets|Stripe merchant payment link|Eligible business with active checkout|Counterparty online|Revoked link or settlement unknown|Merchant dashboard|P18

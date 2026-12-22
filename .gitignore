@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/*.zip
+build/
+*.egg-info/
+.venv/
+# Never commit app binaries, extraction trees or raw evidence
+*.apk
+*.aab
+*.apkm
+*.xapk
+re/evidence/
+**/jadx-out/

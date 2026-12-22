@@ -1,0 +1,5 @@
+{
+  "purpose": "TEST ONLY \u2014 never use for private content",
+  "key_hex": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff",
+  "scheme": "HMAC-SHA256 reference authenticator"
+}

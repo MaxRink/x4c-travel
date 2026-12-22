@@ -1,0 +1,7 @@
+# Optional host-only dependencies for generating and independently decoding
+# synthetic optical fixtures. Pin with hashes in a locked environment before
+# using these results as bench evidence.
+Pillow>=10
+segno>=1.6
+aztec-code-generator>=1.1
+zxing-cpp>=2.2

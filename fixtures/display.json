@@ -1,0 +1,100 @@
+[
+  [
+    "bc100-bound",
+    {
+      "pilot": true,
+      "eligible": true
+    },
+    "pilot-copy"
+  ],
+  [
+    "bc100-bound",
+    {},
+    "navigator"
+  ],
+  [
+    "bc100-bound",
+    {
+      "sleeping": true,
+      "eligible": true,
+      "reviewed": true,
+      "opted": true,
+      "pilot": true
+    },
+    "pilot-copy"
+  ],
+  [
+    "personal-id",
+    {
+      "eligible": true,
+      "permitted": true,
+      "opted": true,
+      "reviewed": true,
+      "sleeping": true
+    },
+    "personal-id"
+  ],
+  [
+    "personal-id",
+    {
+      "eligible": true,
+      "permitted": true,
+      "opted": true,
+      "reviewed": true,
+      "sleeping": true,
+      "revoked": true
+    },
+    "neutral"
+  ],
+  [
+    "event",
+    {
+      "permitted": true,
+      "eligible": true
+    },
+    "temporary"
+  ],
+  [
+    "boarding",
+    {
+      "eligible": true
+    },
+    "details"
+  ],
+  [
+    "request",
+    {
+      "permitted": true,
+      "eligible": true
+    },
+    "temporary"
+  ],
+  [
+    "unknown",
+    {},
+    "details"
+  ],
+  [
+    "voucher",
+    {
+      "time_ok": false
+    },
+    "check-original"
+  ],
+  [
+    "interrail-mobile",
+    {
+      "permitted": true,
+      "eligible": true
+    },
+    "official"
+  ],
+  [
+    "payer",
+    {
+      "permitted": true,
+      "eligible": true
+    },
+    "official"
+  ]
+]

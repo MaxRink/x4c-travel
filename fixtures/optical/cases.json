@@ -1,0 +1,22 @@
+{
+  "aztec-portrait": {
+    "kind": "Aztec",
+    "payload_b64": "WDRDLVNZTlRIRVRJQy1BWlRFQy1OT1QtQS1USUNLRVQAAf7/",
+    "frame": "aztec-portrait.pbm",
+    "width": 480,
+    "height": 800,
+    "scale": 14,
+    "quiet_zone": 4,
+    "note": "Synthetic optical fixture only; not a ticket or admission code."
+  },
+  "qr-portrait": {
+    "kind": "QRCode",
+    "payload_b64": "WDRDLVNZTlRIRVRJQy1RUi1OT1QtQS1USUNLRVQtMjAyNg==",
+    "frame": "qr-portrait.pbm",
+    "width": 480,
+    "height": 800,
+    "scale": 14,
+    "quiet_zone": 4,
+    "note": "Synthetic optical fixture only; not a ticket or admission code."
+  }
+}

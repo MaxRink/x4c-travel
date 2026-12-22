@@ -1,0 +1,5 @@
+camera list protocol tests: PASS
+PASS: CameraListProtocol / camera_list_protocol
+fujifilm protocol tests: PASS
+PASS: FujifilmProtocol / fujifilm_protocol
+PASS: AdvertisementProtocol / sony_advertisement

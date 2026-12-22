@@ -1,0 +1,5 @@
+start_s,end_s,mean_mA,state
+0,4,50,discovery
+4,10,90,transfer
+10,11,100,shutdown
+11,86400,0.2,sleep

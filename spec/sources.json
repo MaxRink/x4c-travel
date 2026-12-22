@@ -1,0 +1,890 @@
+{
+  "C1": [
+    "CrossPoint | lock warning and supported hardware",
+    "https://github.com/crosspoint-reader/crosspoint-reader/blob/ba853763a557c9a7ab407ca3f4d18a3a00c47804/README.md"
+  ],
+  "C2": [
+    "X4C build | dependencies, flags and board environments",
+    "https://github.com/crosspoint-reader/crosspoint-reader/blob/ba853763a557c9a7ab407ca3f4d18a3a00c47804/platformio.ini"
+  ],
+  "C3": [
+    "CrossPoint | app slots and filesystem offsets",
+    "https://github.com/crosspoint-reader/crosspoint-reader/blob/ba853763a557c9a7ab407ca3f4d18a3a00c47804/partitions.csv"
+  ],
+  "C4": [
+    "Boot order, recovery, input dispatch and screenshots",
+    "https://github.com/crosspoint-reader/crosspoint-reader/blob/ba853763a557c9a7ab407ca3f4d18a3a00c47804/src/main.cpp"
+  ],
+  "C5": [
+    "Activity lifecycle | scheduling and render policy",
+    "https://github.com/crosspoint-reader/crosspoint-reader/blob/ba853763a557c9a7ab407ca3f4d18a3a00c47804/src/activities/Activity.h"
+  ],
+  "C6": [
+    "Navigation | stack and return to reader",
+    "https://github.com/crosspoint-reader/crosspoint-reader/blob/ba853763a557c9a7ab407ca3f4d18a3a00c47804/src/activities/ActivityManager.cpp"
+  ],
+  "C7": [
+    "Mapped input | release suppression and key handling",
+    "https://github.com/crosspoint-reader/crosspoint-reader/blob/ba853763a557c9a7ab407ca3f4d18a3a00c47804/src/MappedInputManager.cpp"
+  ],
+  "C8": [
+    "SD plugin contract | permitted integration points",
+    "https://github.com/crosspoint-reader/crosspoint-reader/blob/ba853763a557c9a7ab407ca3f4d18a3a00c47804/docs/sd-plugins.md"
+  ],
+  "C9": [
+    "Project scope | reader focus and PDF limits",
+    "https://github.com/crosspoint-reader/crosspoint-reader/blob/ba853763a557c9a7ab407ca3f4d18a3a00c47804/SCOPE.md"
+  ],
+  "H1": [
+    "FreeInk | X4C board, controller IDs, pinout and stock layout",
+    "https://github.com/Free-Ink/freeink-sdk/blob/dae6a49a6fcfa1709a090c25ed4e691e8df4316d/docs/xteink-x4c-support.md"
+  ],
+  "H2": [
+    "FreeInk | board profiles and capability flags",
+    "https://github.com/Free-Ink/freeink-sdk/blob/dae6a49a6fcfa1709a090c25ed4e691e8df4316d/libs/hardware/BoardConfig/include/BoardConfig.h"
+  ],
+  "H3": [
+    "FreeInk | portable IMU interface",
+    "https://github.com/Free-Ink/freeink-sdk/blob/dae6a49a6fcfa1709a090c25ed4e691e8df4316d/libs/hardware/Imu/include/Imu.h"
+  ],
+  "F1": [
+    "Furble | Fork overview | models, status and known limitations",
+    "https://github.com/MaxRink/furble/blob/c008086862b9f56941b0cce6ac6544a0d4983a3b/README.md"
+  ],
+  "F2": [
+    "Furble | Target definitions | build framework and partitions",
+    "https://github.com/MaxRink/furble/blob/c008086862b9f56941b0cce6ac6544a0d4983a3b/platformio.ini"
+  ],
+  "F3": [
+    "Furble | Source selection and component dependencies",
+    "https://github.com/MaxRink/furble/blob/c008086862b9f56941b0cce6ac6544a0d4983a3b/src/CMakeLists.txt"
+  ],
+  "F4": [
+    "Furble | Companion | trigger protocol, security and camera selection",
+    "https://github.com/MaxRink/furble/blob/c008086862b9f56941b0cce6ac6544a0d4983a3b/docs/companion.md"
+  ],
+  "F5": [
+    "Furble | Camera abstraction | client callbacks and device operations",
+    "https://github.com/MaxRink/furble/blob/c008086862b9f56941b0cce6ac6544a0d4983a3b/lib/furble/Camera.h"
+  ],
+  "F6": [
+    "Furble | Control | device, GPS, settings and target coupling",
+    "https://github.com/MaxRink/furble/blob/c008086862b9f56941b0cce6ac6544a0d4983a3b/src/FurbleControl.cpp"
+  ],
+  "F7": [
+    "Furble | Intervalometer | timing and resume policy",
+    "https://github.com/MaxRink/furble/blob/c008086862b9f56941b0cce6ac6544a0d4983a3b/src/FurbleUIIntervalometer.cpp"
+  ],
+  "F8": [
+    "Furble | Gesture detector | threshold and debounce reference",
+    "https://github.com/MaxRink/furble/blob/c008086862b9f56941b0cce6ac6544a0d4983a3b/src/FurbleUIGesture.cpp"
+  ],
+  "F9": [
+    "Furble | IMU adapter | M5-specific bindings",
+    "https://github.com/MaxRink/furble/blob/c008086862b9f56941b0cce6ac6544a0d4983a3b/include/FurbleIMU.h"
+  ],
+  "F10": [
+    "Furble | Power and resource ownership",
+    "https://github.com/MaxRink/furble/blob/c008086862b9f56941b0cce6ac6544a0d4983a3b/src/FurblePower.cpp"
+  ],
+  "F11": [
+    "Furble | Time source policy",
+    "https://github.com/MaxRink/furble/blob/c008086862b9f56941b0cce6ac6544a0d4983a3b/src/FurbleTimeKeeperPolicy.cpp"
+  ],
+  "F12": [
+    "Furble | Companion service implementation",
+    "https://github.com/MaxRink/furble/blob/c008086862b9f56941b0cce6ac6544a0d4983a3b/src/FurbleCompanion.cpp"
+  ],
+  "F13": [
+    "Furble | Host simulator | panels, clock and scenario controls",
+    "https://github.com/MaxRink/furble/blob/c008086862b9f56941b0cce6ac6544a0d4983a3b/docs/sim.md"
+  ],
+  "F14": [
+    "Furble | Camera remote protocol notes",
+    "https://github.com/MaxRink/furble/blob/c008086862b9f56941b0cce6ac6544a0d4983a3b/docs/protocols/camera-remotes.md"
+  ],
+  "F15": [
+    "Furble | Camera evidence and research index",
+    "https://github.com/MaxRink/furble/blob/c008086862b9f56941b0cce6ac6544a0d4983a3b/docs/camera-research/README.md"
+  ],
+  "F16": [
+    "Furble | Existing target boards and hardware limitations",
+    "https://github.com/MaxRink/furble/blob/c008086862b9f56941b0cce6ac6544a0d4983a3b/docs/supported-hardware.md"
+  ],
+  "T1": [
+    "Zügli | subscription update decisions",
+    "https://github.com/TheEnbyperor/zuegli/blob/f63a6d1363ed70ca08b17915c8650eecba794070/main/db_abo.py"
+  ],
+  "T2": [
+    "Zügli | Wallet pass rendering and byte handling",
+    "https://github.com/TheEnbyperor/zuegli/blob/f63a6d1363ed70ca08b17915c8650eecba794070/main/views/passes.py"
+  ],
+  "T3": [
+    "Zügli | ticket type handling",
+    "https://github.com/TheEnbyperor/zuegli/blob/f63a6d1363ed70ca08b17915c8650eecba794070/main/ticket.py"
+  ],
+  "T4": [
+    "FossWallet | barcode model and character encoding",
+    "https://github.com/SeineEloquenz/fosswallet/blob/7707ba09b7137060b3afe8a2f38e1c30be5ce98c/app/src/main/java/nz/eloque/foss_wallet/model/BarCode.kt"
+  ],
+  "T5": [
+    "FossWallet | Android pass management, update client and tests",
+    "https://github.com/SeineEloquenz/fosswallet/tree/7707ba09b7137060b3afe8a2f38e1c30be5ce98c"
+  ],
+  "L1": [
+    "Passes | Licorice project, supported devices and installation",
+    "https://github.com/clementprdhomme/xteink-passes/tree/7a5e7ac63bfa2c03c77181829109d5f568f362fa"
+  ],
+  "L2": [
+    "Passes | Lua Aztec encoder",
+    "https://github.com/clementprdhomme/xteink-passes/blob/7a5e7ac63bfa2c03c77181829109d5f568f362fa/src/lib_aztec.lua"
+  ],
+  "L3": [
+    "Passes | local JSON persistence",
+    "https://github.com/clementprdhomme/xteink-passes/blob/7a5e7ac63bfa2c03c77181829109d5f568f362fa/src/utils_storage.lua"
+  ],
+  "B1": [
+    "Xteink | X4 Classic product and battery specification",
+    "https://eu.xteink.com/products/xteink-x4-classic-pocket-ereader?variant=50809801212002"
+  ],
+  "B2": [
+    "CrossPoint tools | field report on recovery, issue 56",
+    "https://github.com/crosspoint-reader/crosspoint-tools/issues/56"
+  ],
+  "B3": [
+    "CrossPoint | field discussion 3769, USB restrictions",
+    "https://github.com/crosspoint-reader/crosspoint-reader/discussions/3769"
+  ],
+  "B4": [
+    "CrossPoint | official installation and unlock tool",
+    "https://crosspointreader.com/#unlock-tool"
+  ],
+  "B5": [
+    "Espressif | ESP32-S3 sleep, wake and radio restrictions",
+    "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/sleep_modes.html"
+  ],
+  "B6": [
+    "Espressif | OTA partition and rollback requirements",
+    "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/ota.html"
+  ],
+  "B7": [
+    "Espressif | device security features and provisioning",
+    "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/security/security.html"
+  ],
+  "B8": [
+    "Cellwise | CW2017 gauge capabilities",
+    "https://en.cellwise-semi.com/Home/Index/prod_view?id=26"
+  ],
+  "D1": [
+    "DB | Conditions effective 13 December 2026, section 3.2.3",
+    "https://assets.static-bahn.de/dam/jcr%3A6d67f496-ee16-40fd-b51c-b1161d03da9a/Bef%C3%B6rderungsbedingungen%20der%20DB%20AG%20-%20Stand%2013.12.2026.8482b055f1f59036996337949e7b0450.pdf#page=49"
+  ],
+  "D2": [
+    "DB | offline presentation in Navigator",
+    "https://www.bahn.de/faq/bc100-digital-internet-zug"
+  ],
+  "D3": [
+    "DB | separate Deutschlandticket with BC100",
+    "https://www.bahn.de/faq/deutschlandticket-bahncard100-ab-wann"
+  ],
+  "D4": [
+    "DB OpenBoards | station arrivals and departures",
+    "https://developers.deutschebahn.com/db-api-marketplace/apis/product/open-boards"
+  ],
+  "D5": [
+    "Lufthansa | online check-in and boarding pass availability",
+    "https://www.lufthansa.com/us/en/online-check-in-info"
+  ],
+  "D6": [
+    "Apple | pass distribution and updates",
+    "https://developer.apple.com/documentation/walletpasses/distributing-and-updating-a-pass"
+  ],
+  "D7": [
+    "Google Wallet | boarding pass issuance",
+    "https://developers.google.com/wallet/tickets/boarding-passes"
+  ],
+  "D8": [
+    "Google Wallet | rotating barcodes",
+    "https://developers.google.com/wallet/tickets/boarding-passes/resources/rotating-barcodes"
+  ],
+  "D9": [
+    "Zügli | service, ticket collection and use",
+    "https://xn--zgli-0ra.app/"
+  ],
+  "A1": [
+    "Android | BLE background work and companion services",
+    "https://developer.android.com/develop/connectivity/bluetooth/ble/background"
+  ],
+  "A2": [
+    "Android | Bluetooth runtime permissions",
+    "https://developer.android.com/develop/connectivity/bluetooth/bt-permissions"
+  ],
+  "A3": [
+    "Android | BluetoothManager and GATT server",
+    "https://developer.android.com/reference/android/bluetooth/BluetoothManager"
+  ],
+  "A4": [
+    "Android | Keystore and protection levels",
+    "https://developer.android.com/privacy-and-security/keystore"
+  ],
+  "A5": [
+    "NimBLE-Arduino | CrossPoint-side stack",
+    "https://github.com/h2zero/NimBLE-Arduino"
+  ],
+  "A6": [
+    "esp-nimble-cpp | Furble-side stack",
+    "https://github.com/h2zero/esp-nimble-cpp"
+  ],
+  "P1": [
+    "Alipay | guidance on wearable binding and cooperation",
+    "https://aipay.alipay.com/article/4212"
+  ],
+  "P2": [
+    "Alipay | watch payment service terms",
+    "https://render.alipay.com/p/yuyan/180020010001201259/bank/WatchPay.htm?page=WatchPay"
+  ],
+  "P3": [
+    "Alipay | merchant barcode payment",
+    "https://global.alipay.com/product-detail.htm?bizCode=OPEN_OFFLINE_PAYMENT-Barcode"
+  ],
+  "P4": [
+    "Huawei | supported Alipay wearable onboarding",
+    "https://consumer.huawei.com/cn/support/content/zh-cn15818839/"
+  ],
+  "P5": [
+    "WeChat Pay | Quick Pay merchant integration",
+    "https://pay.wechatpay.cn/doc/global/v3/en/4012356358"
+  ],
+  "P6": [
+    "Weixin Pay | merchant payment code protocol",
+    "https://pay.wechatpay.cn/doc/v3/partner/4012081932"
+  ],
+  "P7": [
+    "Weixin Pay | expired authorization code handling",
+    "https://pay.wechatpay.cn/doc/v3/institution/4019831087"
+  ],
+  "P8": [
+    "Huawei | Weixin watch binding, limits and revocation",
+    "https://consumer.huawei.com/cn/support/content/zh-cn16053539/"
+  ],
+  "P9": [
+    "Huawei | account and device restrictions",
+    "https://consumer.huawei.com/cn/support/content/zh-cn15850180/"
+  ],
+  "P10": [
+    "UnionPay International | QR payment directions",
+    "https://www.unionpayintl.com/en/servicesProducts/MobilePayment/QRCodePayment/"
+  ],
+  "P11": [
+    "EMVCo | consumer and merchant-presented QR",
+    "https://www.emvco.com/emv-technologies/qr-codes/"
+  ],
+  "P12": [
+    "Google Wallet | NFC requirements",
+    "https://support.google.com/wallet/answer/12060043?hl=en"
+  ],
+  "P13": [
+    "Apple | payment security architecture",
+    "https://support.apple.com/en-gb/guide/security/seccb53a35f0/1/web/1"
+  ],
+  "P14": [
+    "PayPal DE | QR payment and receipt",
+    "https://www.paypal.com/de/cshelp/article/wie-kann-ich-paypal-qr-code-verwenden-um-zahlungen-zu-senden-oder-zu-empfangen--help1113"
+  ],
+  "P15": [
+    "Revolut | personal payment request links",
+    "https://help.revolut.com/en-DE/help/transfers/payment-links/revolut-me-link/"
+  ],
+  "P16": [
+    "Wero | person-to-person payments and QR",
+    "https://wero-wallet.eu/de/geld-senden"
+  ],
+  "P17": [
+    "EPC | SEPA credit transfer QR data capture",
+    "https://www.europeanpaymentscouncil.eu/document-library/guidance-documents/quick-response-code-guidelines-enable-data-capture-initiation?documents_id=607"
+  ],
+  "S1": [
+    "CrossPoint Simulator | SDL, script runner and X4 Classic",
+    "https://github.com/crosspoint-reader/crosspoint-simulator"
+  ],
+  "S2": [
+    "Bumble | programmable BLE peers and virtual links",
+    "https://github.com/google/bumble"
+  ],
+  "S3": [
+    "Espressif | ESP emulator project, evaluate target coverage",
+    "https://github.com/espressif/esp-emulator"
+  ],
+  "S4": [
+    "Nordic | Power Profiler Kit II",
+    "https://www.nordicsemi.com/Products/Development-hardware/Power-Profiler-Kit-2"
+  ],
+  "S5": [
+    "Nordic | nRF Sniffer for Bluetooth LE",
+    "https://www.nordicsemi.com/Products/Development-tools/nRF-Sniffer-for-Bluetooth-LE"
+  ],
+  "S6": [
+    "Nordic | nRF Connect for Mobile",
+    "https://www.nordicsemi.com/Products/Development-tools/nRF-Connect-for-mobile"
+  ],
+  "S7": [
+    "ZXing-C++ | independent multi-format decoding",
+    "https://github.com/zxing-cpp/zxing-cpp"
+  ],
+  "S8": [
+    "KDE Itinerary | travel document parsing and fixtures",
+    "https://github.com/KDE/kitinerary"
+  ],
+  "S9": [
+    "UIC | railway barcode library",
+    "https://github.com/UnionInternationalCheminsdeFer/UIC-barcode"
+  ],
+  "S10": [
+    "Gadgetbridge | card integrations on supported watches",
+    "https://gadgetbridge.org/basics/integrations/cards/"
+  ],
+  "S11": [
+    "Railway subscriptions | alternate client models",
+    "https://pub.dev/documentation/railway_subscriptions/latest/"
+  ],
+  "S12": [
+    "DB PKPass | community conversion reference",
+    "https://github.com/xi/db-pkpass"
+  ],
+  "S13": [
+    "UIC 918.3 | independent rail format reference",
+    "https://github.com/justusjonas74/uic-918-3"
+  ],
+  "S14": [
+    "Catima | community pass support discussion 2932",
+    "https://github.com/CatimaLoyalty/Android/issues/2932"
+  ],
+  "S15": [
+    "ÖPNV Wallet | alternative transit workflow",
+    "https://oepnv-wallet.de/"
+  ],
+  "X1": [
+    "CrossInk | alternative reader, installation and recovery",
+    "https://github.com/uxjulia/CrossInk"
+  ],
+  "X2": [
+    "Passes | Licorice app listing",
+    "https://inkapp.xteink.com/129-passes"
+  ],
+  "X3": [
+    "Inkemu | alternative Lua emulator",
+    "https://github.com/ermakov-oleg/inkemu"
+  ],
+  "X4": [
+    "Xteink | app studio",
+    "https://xtapp-ai.xteink.cc/studio"
+  ],
+  "X5": [
+    "InkDrop | book transfer design reference",
+    "https://inkapp.xteink.com/1649-inkdrop"
+  ],
+  "X6": [
+    "BLE Xteink | ecosystem transport experiments",
+    "https://github.com/marginalia-os/ble-xteink"
+  ],
+  "X7": [
+    "Glance DailyAgenda | offline agenda inspiration",
+    "https://github.com/Finch-Ing/Glance-DailyAgenda"
+  ],
+  "X8": [
+    "Xteink companion BLE | phone integration candidate",
+    "https://github.com/DarkStarDS9/xteink-companion-ble"
+  ],
+  "X9": [
+    "Terramoto | alternative CrossPoint branch",
+    "https://github.com/Terramoto/Crosspoint-Reader"
+  ],
+  "X10": [
+    "CrossPoint | community BLE discussion 3949",
+    "https://github.com/crosspoint-reader/crosspoint-reader/discussions/3949"
+  ],
+  "X11": [
+    "CrossPoint BLE | alternate BLE implementation",
+    "https://github.com/Viewls2/crosspoint-ble"
+  ],
+  "X12": [
+    "Pocket Daily | alternative daily dashboard",
+    "https://github.com/puritysb/pocket-daily-firmware"
+  ],
+  "X13": [
+    "Touch Licorice apps | app design reference",
+    "https://github.com/omer-faruq-xteink/touch-licorice-apps"
+  ],
+  "X14": [
+    "Furble upstream | compare device fixes before porting",
+    "https://github.com/gkoh/furble"
+  ],
+  "P18": [
+    "Stripe | payment link sharing and QR",
+    "https://docs.stripe.com/payment-links/share"
+  ],
+  "P19": [
+    "Wise | request money and availability",
+    "https://wise.com/help/articles/2WvlZST6DiDMUBhyl1N4zM/how-do-i-request-money"
+  ],
+  "P20": [
+    "Alipay+ | merchant-presented mode",
+    "https://docs.alipayplus.com/alipayplus/alipayplus/product_intro/cscanb"
+  ],
+  "C10": [
+    "CrossPoint | sleep image selection and last screen handling",
+    "https://github.com/crosspoint-reader/crosspoint-reader/blob/ba853763a557c9a7ab407ca3f4d18a3a00c47804/src/activities/boot_sleep/SleepActivity.cpp"
+  ],
+  "R1": [
+    "X | Bahnblogstelle on the change to digital issuance, indexed excerpt",
+    "https://x.com/Bahnblogstelle/status/2044348478222929952"
+  ],
+  "R2": [
+    "Reddit | first week of digital BC100, r/deutschebahn",
+    "https://www.reddit.com/r/deutschebahn/comments/1ubtc25/eine_woche_digitale_bahncard_100_was_sind_eure/"
+  ],
+  "R3": [
+    "Reddit | issue and PDF options, r/drehscheibe",
+    "https://www.reddit.com/r/drehscheibe/comments/1vnmfp8/bc100_alternativlos_digital/"
+  ],
+  "R4": [
+    "Mastodon | Bianca Kastl, indexed media description only",
+    "https://mastodon.social/@bkastl/media"
+  ],
+  "R5": [
+    "Drehscheibe | single-tap PDF crop and card-size copy",
+    "https://www.drehscheibe-online.de/foren/read.php?003,11549642,page=1"
+  ],
+  "R6": [
+    "Drehscheibe | September Wallet report and PDF fallback",
+    "https://www.drehscheibe-online.de/foren/read.php?003,11549642,11567674,page=2"
+  ],
+  "R7": [
+    "Drehscheibe | November reports on Wallet and laptop presentation",
+    "https://www.drehscheibe-online.de/foren/read.php?003,11596892,page=1"
+  ],
+  "R8": [
+    "DB | linking, retrieving and presenting the digital BC100",
+    "https://www.bahn.de/angebot/bahncard/vorteile/digitalebahncard100"
+  ],
+  "I1": [
+    "Interrail | which conditions apply by acquisition date",
+    "https://www.interrail.com/en/terms-conditions/interrail-pass-conditions-of-use"
+  ],
+  "I2": [
+    "Interrail | v19, travel day, authentication and inspection",
+    "https://www.interrail.com/content/dam/_new-structure/doc/terms/v19_interrail_pass_conditions_of_use.pdf"
+  ],
+  "I3": [
+    "Interrail | Rail Planner activation and ticket workflow",
+    "https://www.interrail.com/en/interrail-passes/interrail-mobile-pass/getting-started"
+  ],
+  "I4": [
+    "Interrail | inspection and platform gates",
+    "https://www.interrail.com/en/support/already-bought-pass/mobile-pass-ticket-inspection"
+  ],
+  "I5": [
+    "Interrail | 24-hour check and foreground app use",
+    "https://www.interrail.com/en-int/support/already-bought-pass/do-i-need-to-be-online-to-use-the-app-s-other-features-"
+  ],
+  "I6": [
+    "Interrail | conflicting three-day FAQ entry",
+    "https://www.interrail.com/en/interrail-passes/interrail-mobile-pass/mobile-pass-faq/do-i-need-to-be-online-to-show-my-ticket-"
+  ],
+  "I7": [
+    "Interrail | reservation delivery and mandatory printing",
+    "https://www.interrail.com/en/book-reservations/your-reservation-is-booked"
+  ],
+  "I8": [
+    "Interrail | home-country journeys and connections",
+    "https://www.interrail.com/en/interrail-passes/what-is-interrail/travel-your-own-country"
+  ],
+  "I9": [
+    "Interrail community | My Trip links are snapshots",
+    "https://community.interrail.com/interrail-passes-41/copy-of-mytrip-to-travel-partner-9113"
+  ],
+  "I10": [
+    "Interrail community | 2026 app-to-app trip sharing example",
+    "https://community.interrail.com/interrail-passes-41/share-trip-to-partners-device-21253"
+  ],
+  "I11": [
+    "Interrail community | Global Pass plus BC100, tariff border examples",
+    "https://community.interrail.com/interrail-passes-41/interrail-global-pass-with-bahncard-100-2646"
+  ],
+  "N1": [
+    "DB | complete BahnBonus status comparison and upgrade rules",
+    "https://www.bahn.de/service/bahnbonus/status-level"
+  ],
+  "N2": [
+    "DB | benefit terms, guests, drinks, seating and renewal",
+    "https://www.bahn.de/faq/pk/service/bahnbonus/statusvorteile"
+  ],
+  "N3": [
+    "DB | Platinum dining, companion travel and reservations",
+    "https://www.bahn.de/service/bahnbonus/status-level/platin"
+  ],
+  "N4": [
+    "DB | dining points, vouchers and checkout",
+    "https://www.bahn.de/service/bahnbonus/bahnbonus-bordgastronomie"
+  ],
+  "N5": [
+    "DB | lounges, station directories, access and guest policy",
+    "https://www.bahn.de/service/zug/db-lounge"
+  ],
+  "N6": [
+    "DB | BahnBonus app and exclusive features",
+    "https://www.bahn.de/service/mobile/bahnbonus-app"
+  ],
+  "N7": [
+    "DB | reward journey categories and variable points prices",
+    "https://www.bahn.de/service/bahnbonus/bahnbonus-freifahrtpraemien"
+  ],
+  "N8": [
+    "DB | promotional and stored-value voucher conditions",
+    "https://www.bahn.de/service/gutscheine/gutscheine-einloesen"
+  ],
+  "N9": [
+    "DB | reward catalogue and redemption",
+    "https://bahnbonus-praemienwelt.de/"
+  ],
+  "N10": [
+    "robbi5/bahnbonus | historical client research, no support guarantee",
+    "https://github.com/robbi5/bahnbonus"
+  ],
+  "N11": [
+    "Lufthansa | lounge access and boarding-pass requirements",
+    "https://www.lufthansa.com/de/de/admission-rules.html"
+  ],
+  "N12": [
+    "Miles & More | eVoucher use and account information",
+    "https://www.miles-and-more.com/it/en/program/status-benefits/evoucher.html"
+  ],
+  "N13": [
+    "ALL Accor | membership terms section 9.8, welcome drinks",
+    "https://all.accor.com/a/en/loyalty-program/legal/terms-and-conditions.html"
+  ],
+  "N14": [
+    "DB | BahnBonus Android package listing",
+    "https://play.google.com/store/apps/details?id=com.deutschebahn.bahnbonus"
+  ],
+  "E1": [
+    "40C3 | ticket delivery, mobile admission and vouchers",
+    "https://events.ccc.de/congress/2026/infos/tickets/"
+  ],
+  "E2": [
+    "FOSDEM 2027 | admission FAQ",
+    "https://fosdem.org/2027/faq/"
+  ],
+  "E3": [
+    "pretix | ticket secrets and merchandise scans",
+    "https://docs.pretix.eu/guides/ticket-secrets/"
+  ],
+  "E4": [
+    "pretix | organizer-side check-in semantics",
+    "https://docs.pretix.eu/dev/api/resources/checkin.html"
+  ],
+  "E5": [
+    "EVENTIM.Pass | app retrieval and screenshot rules",
+    "https://www.eventim.de/faq/de_de/category/eventimpass/subcategory/eventimpass/wie-kann-ich-meine-eventim-pass-tickets-abrufen/"
+  ],
+  "E6": [
+    "EVENTIM.Pass | delivery, offline use and transfer",
+    "https://www.eventim.de/campaign/pass/"
+  ],
+  "E7": [
+    "EVENTIM | separate combined public transport tickets",
+    "https://www.eventim.de/campaign/kombiticket/"
+  ],
+  "E8": [
+    "Ticketmaster | mobile-only entry in Germany",
+    "https://help.ticketmaster.de/hc/en-us/articles/36699925029521-Can-I-print-my-mobile-ticket-and-take-the-paper-ticket-to-get-in"
+  ],
+  "E9": [
+    "Ticketmaster | moving barcodes and device storage",
+    "https://help.ticketmaster.com/hc/en-us/articles/26584309038353-Why-do-my-tickets-have-a-moving-barcode"
+  ],
+  "E10": [
+    "Google Wallet | event redemption and security options",
+    "https://developers.google.com/wallet/tickets/events/use-cases/redemption-methods"
+  ],
+  "E11": [
+    "Google Wallet | event-specific rotating barcodes",
+    "https://developers.google.com/wallet/tickets/events/resources/rotating-barcodes"
+  ],
+  "C11": [
+    "CrossPoint | OPDS, Calibre Wireless and progress settings",
+    "https://github.com/crosspoint-reader/crosspoint-reader/blob/ba853763a557c9a7ab407ca3f4d18a3a00c47804/USER_GUIDE.md"
+  ],
+  "C12": [
+    "CrossPoint | OPDS transport delegates to HttpDownloader",
+    "https://github.com/crosspoint-reader/crosspoint-reader/blob/ba853763a557c9a7ab407ca3f4d18a3a00c47804/src/network/OpdsHttpTransport.cpp"
+  ],
+  "C13": [
+    "CrossPoint | download and TLS client setup",
+    "https://github.com/crosspoint-reader/crosspoint-reader/blob/ba853763a557c9a7ab407ca3f4d18a3a00c47804/src/network/HttpDownloader.cpp"
+  ],
+  "C14": [
+    "CrossPoint | sync transport configuration",
+    "https://github.com/crosspoint-reader/crosspoint-reader/blob/ba853763a557c9a7ab407ca3f4d18a3a00c47804/src/sync/SyncRequest.cpp"
+  ],
+  "C15": [
+    "CrossPoint | KOReader progress boundary",
+    "https://github.com/crosspoint-reader/crosspoint-reader/blob/ba853763a557c9a7ab407ca3f4d18a3a00c47804/src/sync/SyncEngine.h"
+  ],
+  "F17": [
+    "Furble | test targets and dependencies",
+    "https://github.com/MaxRink/furble/blob/c008086862b9f56941b0cce6ac6544a0d4983a3b/tests/host/CMakeLists.txt"
+  ],
+  "F18": [
+    "Furble | Android and Apple companion test coverage",
+    "https://github.com/MaxRink/furble/blob/c008086862b9f56941b0cce6ac6544a0d4983a3b/docs/companion-test-coverage.md"
+  ],
+  "F19": [
+    "Furble | portable saved-camera index",
+    "https://github.com/MaxRink/furble/blob/c008086862b9f56941b0cce6ac6544a0d4983a3b/lib/furble/protocol/CameraListProtocol.cpp"
+  ],
+  "F20": [
+    "Furble | portable Fujifilm codec",
+    "https://github.com/MaxRink/furble/blob/c008086862b9f56941b0cce6ac6544a0d4983a3b/lib/furble/protocol/FujifilmProtocol.cpp"
+  ],
+  "F21": [
+    "Furble | portable advertisement parsing",
+    "https://github.com/MaxRink/furble/blob/c008086862b9f56941b0cce6ac6544a0d4983a3b/lib/furble/protocol/AdvertisementProtocol.cpp"
+  ],
+  "F22": [
+    "Furble | existing host and client lifecycle",
+    "https://github.com/MaxRink/furble/blob/c008086862b9f56941b0cce6ac6544a0d4983a3b/lib/furble/Camera.cpp"
+  ],
+  "Y1": [
+    "Bundesbank | contactless cards and terminals",
+    "https://www.bundesbank.de/de/aufgaben/themen/kontaktlos-einfach-und-bequem-bezahlen-665072"
+  ],
+  "Y2": [
+    "China government | overseas visitor payment options and cash",
+    "https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html"
+  ],
+  "Y3": [
+    "Beijing | subway bank cards, smart cards and station tickets",
+    "https://english.beijing.gov.cn/travellinginbeijing/transportation/beijingsubway/202512/t20251229_4374803.html"
+  ],
+  "Y4": [
+    "Shanghai | contactless gates and e-CNY acceptance",
+    "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260813/f257d5c373db4da3a8bde717b9f46b27.html"
+  ],
+  "Y5": [
+    "Bank of China | visitor hard-wallet issuance in Shenzhen",
+    "https://wap.bankofchina.com/bif/bi1/202404/t20240422_24934704.html"
+  ],
+  "Y6": [
+    "Beijing | BEIJING PASS use and support",
+    "https://english.beijing.gov.cn/specials/transportationcard/index.html"
+  ],
+  "Y7": [
+    "Huawei | mainland devices, Alipay offline binding, tap and limits",
+    "https://consumer.huawei.com/cn/support/content/zh-cn00737001/"
+  ],
+  "Y8": [
+    "Alipay | scanned barcode becomes invalid even on failure",
+    "https://global.alipay.com/developer/helpcenter/detail?_route=sg&categoryId=67616&knowId=201602452335&sceneCode=AC_DEV"
+  ],
+  "Y9": [
+    "Google | separate watch card allows payment without phone",
+    "https://support.google.com/wallet/answer/12059876?hl=en"
+  ],
+  "Y10": [
+    "Garmin | wallet unlock and wrist removal",
+    "https://www8.garmin.com/manuals/webhelp/GUID-708A8F4D-9A78-49CF-9528-DE109BBCC472/EN-US/GUID-109340CD-8504-4FA8-9E70-83A071C6CC86.html"
+  ],
+  "Y11": [
+    "Apple | Apple Watch payment workflow",
+    "https://support.apple.com/guide/watch/make-purchases-with-apple-pay-apdbe9c11bba/watchos"
+  ],
+  "Y12": [
+    "Apple | limited Express Mode power reserve",
+    "https://support.apple.com/en-us/105123"
+  ],
+  "Y13": [
+    "Google | Pixel contactless payment requirements",
+    "https://support.google.com/pixelphone/answer/3470787?hl=en"
+  ],
+  "Y14": [
+    "Swatch | battery-independent payment component",
+    "https://www.swatch.com/de-de/swatch-pay/how-it-works.html"
+  ],
+  "Y15": [
+    "Fidesmo | wearable payments and bank support",
+    "https://fidesmo.com/de/consumer/fidesmo-pay/"
+  ],
+  "Y16": [
+    "Pagopace | passive NFC payment rings",
+    "https://www.pagopace.de/collections/nfc-bezahlringe"
+  ],
+  "Y17": [
+    "dm | digital gift card issued as PDF",
+    "https://www.dm.de/services/services-im-markt/geschenkkarten-3480686"
+  ],
+  "Y18": [
+    "Rossmann | printable store voucher and redemption",
+    "https://www.rossmann.de/de/service-und-hilfe/geschenkgutscheine"
+  ],
+  "Y19": [
+    "DB | distribution of reward vouchers via BahnBonus",
+    "https://www.bahn.de/faq/wie-lange-dauert-die-zustellung-meiner-praemie"
+  ],
+  "J1": [
+    "Jellyfin | OPDS plugin root and authentication",
+    "https://github.com/jellyfin/jellyfin-plugin-opds"
+  ],
+  "J2": [
+    "Jellyfin | OPDS routes and authorization at reviewed revision",
+    "https://github.com/jellyfin/jellyfin-plugin-opds/blob/423b19ae5041c577c1fcf7f594ecb67723dd9dcf/Jellyfin.Plugin.Opds/OpdsApi.cs"
+  ],
+  "J3": [
+    "Jellyfin | EPUB metadata provider",
+    "https://github.com/jellyfin/jellyfin/blob/c8635f98cac37ff11f35db4792d554e54716acd2/MediaBrowser.Providers/Books/OpenPackagingFormat/EpubProvider.cs"
+  ],
+  "J4": [
+    "Moonfin | supported libraries and readers",
+    "https://github.com/Moonfin-Client/Moonfin-Core/blob/8e42e9cefa152ec41ce1217ea44daf70d005194d/README.md"
+  ],
+  "J5": [
+    "Moonfin | EPUB location, server features and progress",
+    "https://github.com/Moonfin-Client/Moonfin-Core/blob/8e42e9cefa152ec41ce1217ea44daf70d005194d/lib/ui/screens/playback/book_reader_screen.dart"
+  ],
+  "J6": [
+    "Readarr | upstream retirement notice",
+    "https://github.com/Readarr/Readarr/blob/develop/README.md"
+  ],
+  "J7": [
+    "Chaptarr | collection manager and Readarr fork",
+    "https://github.com/Chaptarr/chaptarr"
+  ],
+  "J8": [
+    "Shelfmark | requests and library integrations",
+    "https://github.com/calibrain/shelfmark"
+  ],
+  "J9": [
+    "Calibre | content server options and authentication",
+    "https://manual.calibre-ebook.com/generated/en/calibre-server.html"
+  ],
+  "J10": [
+    "CrossPoint | Calibre device plugin",
+    "https://github.com/crosspoint-reader/calibre-plugins"
+  ],
+  "J11": [
+    "BookLore | legacy feature set and successor notice",
+    "https://github.com/booklore-app/booklore"
+  ],
+  "J12": [
+    "BookOrbit | OPDS setup",
+    "https://github.com/bookorbit/bookorbit-site/blob/main/src/content/docs/opds.md"
+  ],
+  "J13": [
+    "Grimmory | alternate library candidate",
+    "https://github.com/grimmory-tools/grimmory"
+  ],
+  "AER1": [
+    "Lufthansa | online check-in, exclusions and printable pass",
+    "https://www.lufthansa.com/de/de/online-check-in-info"
+  ],
+  "AER2": [
+    "Lufthansa | automatic check-in conditions and timing",
+    "https://www.lufthansa.com/de/de/automatic-check-in"
+  ],
+  "AER3": [
+    "Lufthansa | app capabilities and baggage notifications",
+    "https://www.lufthansa.com/by/en/digital-travel-companion"
+  ],
+  "AER4": [
+    "Lufthansa | bag receipts, tracking and carousel",
+    "https://www.lufthansa.com/al/de/digitale-gepaeckservices"
+  ],
+  "AER5": [
+    "Lufthansa developer | operations and access categories",
+    "https://developer.lufthansa.com/docs/read/api_details/operations/Flight_Status"
+  ],
+  "AER6": [
+    "Lufthansa developer | flight status fields and exceptions",
+    "https://developer.lufthansa.com/docs/read/api_details/operations/Flight_Status_Response"
+  ],
+  "AER7": [
+    "Lufthansa developer | partner check-in deep links",
+    "https://developer.lufthansa.com/docs/read/api_partner/customer_deeplinks/Checkin_Deeplinks"
+  ],
+  "AER8": [
+    "Miles & More | service card and Apple Wallet",
+    "https://www.miles-and-more.com/de/de/general-information/help-and-contact/help/adding-card-to-apple-wallet.html"
+  ],
+  "AER9": [
+    "Lufthansa | electronic bag tags",
+    "https://www.lufthansa.com/de/de/electronic-bag-tags"
+  ],
+  "AER10": [
+    "KItinerary | Lufthansa pass fixture example",
+    "https://github.com/KDE/kitinerary/blob/master/autotests/pkpassdata/lufthansa.json"
+  ],
+  "AER11": [
+    "Lufthansa | rail feeder and Rail&Fly overview",
+    "https://www.lufthansa.com/no/en/lufthansa-express"
+  ],
+  "AER12": [
+    "Lufthansa | Express Rail timing and separate passes",
+    "https://www.lufthansa.com/fr/en/lufthansa-express-rail"
+  ],
+  "Y20": [
+    "Tencent | Weixin palm pilot on an airport rail line",
+    "https://www.tencent.com/en-us/articles/2201785.html"
+  ],
+  "Y21": [
+    "Apple | watch functions away from the paired iPhone",
+    "https://support.apple.com/guide/watch/use-applewatch-without-its-paired-iphone-apd0443fb403/watchos"
+  ],
+  "Y22": [
+    "Swatch | PIN and insertion fallback",
+    "https://www.swatch.com/en-us/swatchpay.html"
+  ],
+  "AER13": [
+    "Lufthansa | Express Rail briefing and City-Ticket",
+    "https://www.lufthansa.com/qa/en/prepare-for-your-trip/getting-to-and-from-the-airport/lufthansa-express-rail-briefing"
+  ],
+  "Y23": [
+    "Google | which passes appear on Wear OS",
+    "https://support.google.com/wallet/answer/14260807?hl=en"
+  ],
+  "F23": [
+    "Furble | Android app build configuration",
+    "https://github.com/MaxRink/furble/blob/c008086862b9f56941b0cce6ac6544a0d4983a3b/companion/android/app/build.gradle.kts"
+  ],
+  "A7": [
+    "Apple | building and signing pass packages",
+    "https://developer.apple.com/documentation/walletpasses/building-a-pass"
+  ],
+  "A8": [
+    "Google | issuer object API reference",
+    "https://developers.google.com/wallet/reference/rest"
+  ],
+  "BL1": [
+    "Android | protect sensitive BLE data at the application layer",
+    "https://developer.android.com/develop/connectivity/bluetooth/ble/ble-overview"
+  ],
+  "BL2": [
+    "Espressif | NimBLE security callbacks, pairing and bonding",
+    "https://docs.espressif.com/projects/esp-techpedia/en/latest/esp-friends/advanced-development/ble-application-note/connection.html"
+  ],
+  "BL3": [
+    "Bleak | desktop GATT client, pairing and disconnect semantics",
+    "https://bleak.readthedocs.io/en/latest/api/client.html"
+  ],
+  "BL4": [
+    "IETF | TLS 1.3, client authentication and reliable stream requirement",
+    "https://www.rfc-editor.org/rfc/rfc8446.html"
+  ],
+  "BL5": [
+    "Espressif | Mbed TLS capabilities, versions and configuration",
+    "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/protocols/mbedtls.html"
+  ],
+  "BL6": [
+    "Espressif | S3 clock sources and BLE sleep configuration",
+    "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/kconfig-reference.html"
+  ]
+}

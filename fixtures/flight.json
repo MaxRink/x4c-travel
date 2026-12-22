@@ -1,0 +1,11 @@
+{
+  "holder": "t1",
+  "operating": "ZZ",
+  "service": "0007",
+  "day": "2030-07-12",
+  "origin": "AAA",
+  "destination": "BBB",
+  "seat": "05A",
+  "issued": true,
+  "rev": 4
+}
