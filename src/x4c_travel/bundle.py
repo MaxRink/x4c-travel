@@ -47,6 +47,22 @@ AUTHORITIES = {"details", "issuer-only", "conditional-static", "pilot"}
 SENSITIVITIES = {"public", "personal", "bearer"}
 STATUSES = {"available", "unverified", "withdrawn"}
 ROLES = {"details", "symbol"}
+KIND_AUTHORITIES = {
+    "synthetic": {"details", "conditional-static"},
+    "itinerary": {"details"},
+    "book-link": {"details"},
+    "app-only": {"issuer-only"},
+    "rotating": {"issuer-only"},
+    "payer": {"issuer-only"},
+    "interrail-mobile": {"issuer-only"},
+    "bonus-proof": {"details", "conditional-static"},
+    "voucher": {"details", "conditional-static"},
+    "request": {"details", "conditional-static"},
+    "boarding": {"details", "conditional-static"},
+    "event": {"details", "conditional-static"},
+    "personal-id": {"conditional-static", "pilot"},
+    "bc100-bound": {"issuer-only", "pilot"},
+}
 
 ROOT_KEYS = {"v", "sender", "recipient", "generation", "created", "items", "assets", "revoked"}
 ITEM_KEYS = {
@@ -167,6 +183,10 @@ def _validate_item(item: Mapping, *, asset_by_id: dict[bytes, Asset]) -> None:
     _require(item["kind"] in KINDS, f"bad kind {item['kind']}")
     _require(item["source"] in SOURCES, f"bad source {item['source']}")
     _require(item["authority"] in AUTHORITIES, f"bad authority {item['authority']}")
+    _require(
+        item["authority"] in KIND_AUTHORITIES[item["kind"]],
+        f"authority {item['authority']} is not allowed for kind {item['kind']}",
+    )
     _require(item["sensitivity"] in SENSITIVITIES, f"bad sensitivity {item['sensitivity']}")
     _require(item["status"] in STATUSES, f"bad status {item['status']}")
     _required_time(item["checked"], "checked")

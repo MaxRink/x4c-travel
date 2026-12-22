@@ -56,6 +56,22 @@ class TestBundle(unittest.TestCase):
         with self.assertRaises(bundle.BundleError):
             bundle.build_bundle(root, assets, KEY)
 
+    def test_kind_authority_matrix(self):
+        for kind, allowed in bundle.KIND_AUTHORITIES.items():
+            for authority in bundle.AUTHORITIES:
+                root, assets = bundle.synthetic_assets(1)
+                root["items"][0]["kind"] = kind
+                root["items"][0]["authority"] = authority
+                # Details-only view set isolates the authority matrix from the
+                # separate symbol-admission rules.
+                root["items"][0]["views"] = [bundle.DETAILS]
+                details_only = [assets[0]]
+                if kind == "payer" or authority not in allowed:
+                    with self.assertRaises(bundle.BundleError, msg=f"{kind}/{authority}"):
+                        bundle.build_bundle(root, details_only, KEY)
+                else:
+                    bundle.build_bundle(root, details_only, KEY)
+
     def test_bad_frame_rejected(self):
         root, assets = bundle.synthetic_assets(1)
         assets[1] = bundle.Asset(bundle.FRAME, bundle.ITEM, "symbol", 480, 800, b"\x00" * 100)

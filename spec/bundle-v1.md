@@ -98,7 +98,9 @@ and MUST NOT say an official app, original or phone is required or missing.
 Unsupported items are omitted silently; the publisher does not turn the reader
 into a notification surface for actions it cannot take. Permitted text is
 self-contained content plus source/freshness labels such as `Checked 12:40`.
-The importer MUST reject or drop offending text rather than render it.
+The admission/display layer MUST reject or drop offending text before
+rendering; a low-level decoder may return the raw UTF-8 text to that layer.
+Publishers and importers SHOULD omit offending items at build time.
 
 ## 5. Asset descriptor
 
