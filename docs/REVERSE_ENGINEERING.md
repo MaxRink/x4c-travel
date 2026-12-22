@@ -107,3 +107,15 @@ To start, provide one of:
 Without an artifact, the correct status is **untested**, not "reverse
 engineered". This is recorded in the refined plan's RE gate rather than filled
 with guesses.
+
+To export from your own Android device (never share account data):
+
+```sh
+adb devices -l
+adb shell pm list packages | grep -Ei 'bahn|interrail|eurail|alipay|wechat|tencent|eventim|ticketmaster|lufthansa|bahnbonus'
+adb shell pm path com.deutschebahn.bahnbonus
+adb pull /data/app/.../base.apk /absolute/path/outside/repo/com.deutschebahn.bahnbonus/base.apk
+```
+
+For split APKs, pull every path printed by `pm path` into one directory and
+record the package version (`adb shell dumpsys package <pkg> | grep version`).
