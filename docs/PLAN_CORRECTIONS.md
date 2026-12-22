@@ -84,13 +84,15 @@ policies, capability tables) is retained. Full independent reviews are in
 
 ## 6. Reverse engineering / APKs
 
-No APK artifact was present, no Android device attached and public mirrors were
-unreachable from this host. No decompilation result is claimed. The refined
-plan adds a static-only, user-supplied-artifact RE workstream
-(`docs/REVERSE_ENGINEERING.md`) covering DB Navigator, Rail Planner, BahnBonus,
-Lufthansa, EVENTIM.Pass, Ticketmaster and Alipay/WeChat. It forbids auth
-bypass, token extraction, live redemptions and committing binaries/secrets.
-Supplying one APK/split set unblocks RE0–RE1 immediately.
+The user's Pixel was attached on 22 Dec 2026 and the DB Navigator 26.23.2,
+Rail Planner 54.11.0 and BahnBonus 3.9.0b2713381 split sets were statically
+analyzed outside git; reports are in `re/*/REPORT.md` plus
+`docs/research/review-api-surface.md` and `review-deep-apk-integration.md`.
+Lufthansa, Miles & More, Accor and the payment apps are surveyed but not
+deeply decompiled; no login, network call or live ticket/voucher action was
+performed. Dynamic OAuth redirect ownership and Motics enrollment remain
+Phase-0 tests. The workstream still forbids auth bypass, token extraction,
+live redemptions and committing binaries/secrets.
 
 ## 7. Test/evidence language
 

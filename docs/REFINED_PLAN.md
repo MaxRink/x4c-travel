@@ -173,8 +173,13 @@ The full evidence, URLs and access-failure notes are in
 [`research/review-hardware-firmware.md`](research/review-hardware-firmware.md),
 [`research/review-camera-furble.md`](research/review-camera-furble.md),
 [`research/review-travel-facts.md`](research/review-travel-facts.md),
-[`research/review-plan-coherence.md`](research/review-plan-coherence.md) and
-[`research/review-ble-power.md`](research/review-ble-power.md).
+[`research/review-plan-coherence.md`](research/review-plan-coherence.md),
+[`research/review-ble-power.md`](research/review-ble-power.md),
+[`research/review-api-surface.md`](research/review-api-surface.md),
+[`research/review-deep-apk-integration.md`](research/review-deep-apk-integration.md),
+[`research/review-tripdeck-blueprint.md`](research/review-tripdeck-blueprint.md)
+and
+[`research/review-open-questions-resolution.md`](research/review-open-questions-resolution.md).
 
 ---
 
@@ -273,6 +278,11 @@ Additional rules:
 - **No periodic work:** UI never blocks on network/radio on local paths.
   Sync/transfer opens a bounded window only on explicit action or a measured
   Travel-mode opportunity; no background scanning/keepalive.
+- **No action prompts on e-ink:** never publish “Official app required”,
+  “Open the app”, “Phone required”, “Missing original” or similar
+  placeholders to the reader or its sleep image. Only self-contained local
+  content is publishable; omit unsupported items silently. Phone-only
+  instructions belong on the phone, not in a bundle/frame.
 
 ### 4.3 Bundle, storage and link
 
@@ -352,8 +362,11 @@ Additional rules:
 - Show `Source checked`, `Last transfer` and `Required action` separately.
   A BLE ACK never advances issuer freshness or extends validity.
 - APK/app research follows [`REVERSE_ENGINEERING.md`](REVERSE_ENGINEERING.md):
-  static, user-supplied artifacts first; no auth/integrity bypass; no live
-  secrets. No app artifact exists yet, so no APK finding is claimed.
+  static, user-supplied artifacts first; no live secrets. DB Navigator
+  26.23.2, Rail Planner 54.11.0 and BahnBonus 3.9.0b2713381 have static
+  reports and an API-surface report; Lufthansa/Miles & More/Accor and the
+  payment apps are not deeply analyzed yet. Runtime OAuth/device-binding
+  experiments remain untested.
 
 ### 4.5 Travel content rules
 
@@ -456,18 +469,21 @@ Additional rules:
 
 ## 5. Reverse engineering and app-research plan
 
-No APK is present in the workspace, no device is attached and mirrors were
-unreachable from this host on 22 Dec 2026. **APK findings are therefore
-blocked, not passed.** The executable plan is in
-[`REVERSE_ENGINEERING.md`](REVERSE_ENGINEERING.md).
+The user's Pixel was attached on 22 Dec 2026; DB Navigator 26.23.2, Rail
+Planner 54.11.0 and BahnBonus 3.9.0b2713381 split APKs were pulled and
+statically analyzed. Reports are in `re/*/REPORT.md` and
+`docs/research/review-api-surface.md`; the deep implementation design is in
+`docs/research/review-tripdeck-blueprint.md`. Lufthansa/Miles & More/Accor and
+Alipay/WeChat are still not deeply analyzed; dynamic OAuth/Motics tests are
+untested. The executable plan remains [`REVERSE_ENGINEERING.md`](REVERSE_ENGINEERING.md).
 
 | Step | Target/artifact | Question | Gate/output |
 | --- | --- | --- | --- |
-| RE0 | Any user-supplied APK/split set | Verify package/version/hash and legal source | Record artifact identity; no live account |
-| RE1 | DB Navigator (`de.hafas.android.db`) | Where does the current BC100 Aztec come from? Is PDF/share/print reachable before binding? Does the code change on refresh/day? | Source matrix; explicit unknown if no artifact |
-| RE2 | Interrail Rail Planner | App-issued ticket source, format, offline behavior, lifecycle changes; does anything export outside the app? | Separate obtain/render/accept decisions; legal gate |
-| RE3 | BahnBonus (`com.deutschebahn.bahnbonus`) | Which benefit proofs are app-only/rotating, which are printable or shareable? Offline view? | Static benefit matrix; no balance automation |
-| RE4 | Lufthansa/EVENTIM/Ticketmaster | Issuer/static export vs app-only; rotating/offline rules; deep links for official action | Import policy corrections, no bypass |
+| RE0 | Pulled split sets | Package/version/hash and provenance | **Done static**; artifacts outside git |
+| RE1 | DB Navigator (`de.hafas.android.db`) | Device binding/Motics, materialization, ticket model, PDF exceptions | **Static report done**; runtime enrollment/acceptance unknown |
+| RE2 | Interrail Rail Planner | Cognito/device, pass/ticket image endpoints, offline/lifecycle | **Static report done**; image/lifecycle runtime test pending |
+| RE3 | BahnBonus (`com.deutschebahn.bahnbonus`) | OIDC, loyalty/benefits/vouchers, Aztec/brightness/backup | **Static report done**; voucher lifetime/redemption pending |
+| RE4 | Lufthansa/EVENTIM/Ticketmaster | Issuer/static export vs app-only; rotating/offline rules; deep links | Next deep-analysis target |
 | RE5 | Alipay/WeChat/transit | Payer vs payee code paths, provisioning/offline claims, official handoff actions | Read-only matrix; never store/replay codes |
 
 All static analysis uses `tools/apk_inventory.sh` + `jadx`/`apkanalyzer` on
@@ -487,7 +503,7 @@ enter commits. An APK finding cannot by itself establish issuer acceptance.
 | D-05 | Data-tier consent: allow T1 personal ID given physical-theft caveat? Approve sleep persistence for which ID, if any? | User | T0 only; sleep Off |
 | D-06 | Available hardware/accounts: spare X4C? spare S3/M5Stick? Pixel? PPK2? 2D imager? accounts/issuer test access? | User | Mark unavailable; gates remain untested |
 | D-07 | Distribution intent: personal private build vs upstreamable public fork; license/notice approval | User | Local/private; no push |
-| D-08 | Reverse-engineering artifacts: supply APKs from device or allow acquisition | User | RE workstream blocked; no claims |
+| D-08 | Deep-RE scope: Lufthansa/Miles & More/Accor/payment apps; sacrificial test account/spare device for dynamic OAuth/Motics tests | User | Static reports only; no live account or mutation |
 | D-09 | Interrail purchase date/paper Pass availability; willingness to obtain legal advice on §7.8.2 | User | Mobile Pass = E; no code reproduction |
 
 T-0 dates once D-01 is set: feature freeze T-14, content freeze T-3, fallback
@@ -554,6 +570,8 @@ finished.
 | --- | --- |
 | `~/git/GitHub/MaxRink/x4c-travel` | New local repo: refined plan, corrections, source audit, research reports, bundle/link specs, Python reference implementation, synthetic bundles and optical fixtures, tests, RE protocol, refined task queue. Initial local commit only; not pushed. |
 | `~/git/GitHub/MaxRink/crosspoint-x4c` | Local fork-ready baseline at `ba853763…` on branch `baseline/pinned`, FreeInk submodule `564922d`; notes in `docs/x4c/BASELINE.md`; no upstream source modified or committed, not pushed. |
+| `~/git/GitHub/MaxRink/tripdeck` | New private Android shell scaffold: fail-closed reader policy, Phase 0 plan, API map/blueprint, CI, signing/backup/threat-model docs; debug build/test verified; no issuer adapters and no signing key yet. |
+| `bahnautomation/docs/proposals/` | Two untracked proposal documents: app-integration findings and evidence JSON; no application code changed. |
 | `~/git/GitHub/MaxRink/furble` | Existing repo untouched; pinned commit `c0080868` verified and portable checks reproduced from a clean archive. Local detached `8feaf591` is an ancestor, not a divergent branch. |
 | `~/Downloads/X4C-Travel-Camera-Plan.pdf` | Original 70-page plan with 701 link annotations; extracted source register used for audit. |
 | `~/Downloads/X4C-Implementation-Kit.zip` | Original kit; integrated here with refined specs, reference code and fixtures. |

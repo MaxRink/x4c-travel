@@ -1,10 +1,16 @@
 # Android/app reverse-engineering workstream
 
-Status: **artifact-blocked**. No target APK is present in the workspace, no
-Android device is attached (`adb devices` is empty), and the public APK mirrors
-tried from this host were unreachable. There is therefore no APK finding in this
-repository yet. The workstream is prepared so the first supplied artifact can
-be handled reproducibly.
+Status: **partial artifacts analyzed (static only)**. On 22 Dec 2026 the
+user's Pixel was attached and the DB Navigator 26.23.2, Rail Planner 54.11.0
+and BahnBonus 3.9.0b2713381 split APK sets were pulled to a workspace outside
+git. Their manifests, resources and JADX trees were inspected; reports are in
+`re/db-navigator/`, `re/rail-planner/` and `re/bahnbonus/`, with the broader
+API surface in `docs/research/review-api-surface.md`. No login, network call,
+ticket/voucher action or live account was used.
+
+Still unanalyzed deeply: Lufthansa, Miles & More, Accor, Alipay/WeChat and
+unrelated travel APKs. The Phase 0 dynamic checks (OAuth redirect ownership,
+fresh Motics enrollment, BahnBonus token acquisition) remain untested.
 
 This work is for interoperability and user-visible export/display questions.
 It does not authorize bypassing signatures, certificate pinning, integrity
@@ -18,9 +24,9 @@ starting points, not claims.
 
 | Priority | Target | Package (verify) | Questions that matter to the X4C plan |
 | --- | --- | --- | --- |
-| P0 | DB Navigator | `de.hafas.android.db` | Where is the current BC100 Aztec sourced? Is there a user-visible PDF/download/share/print route? What is cached offline? Does it rotate or change on refresh? Is there a documented deep link for the official action? |
-| P0 | Interrail Rail Planner | Play listing "Eurail/Interrail Rail Planner"; package to verify | Is My Pass → Show ticket reachable offline? What is the exact barcode symbology and source lifecycle? Is there a permitted export? What changes on traveler/day/leg edits? |
-| P0 | BahnBonus | `com.deutschebahn.bahnbonus` | Which benefits are app-only QR/scan flows versus printable/PDF? Are status and dining/lounge codes rotating or device-bound? What does the app show offline? |
+| P0 | DB Navigator | `de.hafas.android.db` | **Static report complete:** device-binding statuses, Motics/attestation API, materialization endpoints, ticket model, PDF exceptions, deep links, local caches. BC100-specific source/acceptance remains dynamic/unknown. |
+| P0 | Interrail Rail Planner | `org.eurail.railplanner` | **Static report complete:** Cognito app clients, device registration, pass/ticket/security-image endpoints, image tokens, encrypted local image DB, `FLAG_SECURE`/KeyGuard, offline/refresh strings. Exact lifecycle remains runtime-tested only. |
+| P0 | BahnBonus | `com.deutschebahn.bahnbonus` | **Static report complete:** OIDC client/scopes, loyalty/benefits/rewards/voucher APIs, Aztec payload/render/brightness, Room cache, production `FLAG_SECURE` helper, backup/auth-state risk. Rotation/redemption lifetime remains runtime-tested only. |
 | P1 | Lufthansa | package to verify | Is a printable pass or issuer-provided pkpass/PDF available? What is stored offline? Are baggage/lounge/status views app-account-only? |
 | P1 | EVENTIM.Pass | package to verify | Screenshot/offline/transfer rules; static vs rotating; add-on and Kombiticket separation. |
 | P1 | Ticketmaster | package to verify | Moving-barcode interval; device binding; app-only restrictions; whether any static issuer document exists. |
@@ -97,16 +103,18 @@ issuer/field test remains separate.
 
 ## Immediate blocker and request
 
-To start, provide one of:
+Already available on the attached test device: DB Navigator, BahnBonus, Rail
+Planner, Lufthansa, Miles & More and Accor split sets (pulled outside git).
+The next artifact request is specifically:
 
-- the target APK or split APK set pulled from your own device, with version and
-  source; or
-- an official download URL reachable from this host; or
-- attach the Android device and authorize `adb pull` for the specific packages.
+- the Lufthansa, Miles & More or Accor APK/split set if a deeper native view is
+  wanted; or
+- an approved sacrificial test account and a spare device for Phase 0 OAuth/
+  Motics checks. Never use the live BC100 account for those tests.
 
-Without an artifact, the correct status is **untested**, not "reverse
-engineered". This is recorded in the refined plan's RE gate rather than filled
-with guesses.
+Without a supplied/verified artifact or test account, the correct status is
+**untested**, not "reverse engineered". This is recorded in the refined plan's
+RE gate rather than filled with guesses.
 
 To export from your own Android device (never share account data):
 

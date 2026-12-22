@@ -5,7 +5,9 @@ extracted trees and raw runtime captures are kept outside git and ignored by
 `.gitignore`.
 
 Start with [`../docs/REVERSE_ENGINEERING.md`](../docs/REVERSE_ENGINEERING.md).
-No artifact has been supplied yet; do not invent findings.
+Static reports exist for DB Navigator, Rail Planner and BahnBonus; other
+targets are still unanalyzed. Dynamic findings require a sacrificial account
+and are marked `[U]`, never inferred from static code.
 
 Expected report shape:
 
