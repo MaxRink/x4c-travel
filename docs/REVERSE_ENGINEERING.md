@@ -8,9 +8,12 @@ git. Their manifests, resources and JADX trees were inspected; reports are in
 API surface in `docs/research/review-api-surface.md`. No login, network call,
 ticket/voucher action or live account was used.
 
-Still unanalyzed deeply: Lufthansa, Miles & More, Accor, Alipay/WeChat and
-unrelated travel APKs. The Phase 0 dynamic checks (OAuth redirect ownership,
-fresh Motics enrollment, BahnBonus token acquisition) remain untested.
+Lufthansa, Miles & More and Accor now have a deep static report
+(`docs/research/review-lufthansa-miles-accor.md`). No Alipay/WeChat artifact was
+present in the pulled set, so those remain unanalyzed. EVENTIM.Pass,
+Ticketmaster and unrelated travel APKs are also still unanalyzed. The Phase 0
+dynamic checks (OAuth redirect ownership, fresh Motics enrollment, BahnBonus
+token acquisition) remain untested.
 
 This work is for interoperability and user-visible export/display questions.
 It does not authorize bypassing signatures, certificate pinning, integrity
@@ -27,10 +30,12 @@ starting points, not claims.
 | P0 | DB Navigator | `de.hafas.android.db` | **Static report complete:** device-binding statuses, Motics/attestation API, materialization endpoints, ticket model, PDF exceptions, deep links, local caches. BC100-specific source/acceptance remains dynamic/unknown. |
 | P0 | Interrail Rail Planner | `org.eurail.railplanner` | **Static report complete:** Cognito app clients, device registration, pass/ticket/security-image endpoints, image tokens, encrypted local image DB, `FLAG_SECURE`/KeyGuard, offline/refresh strings. Exact lifecycle remains runtime-tested only. |
 | P0 | BahnBonus | `com.deutschebahn.bahnbonus` | **Static report complete:** OIDC client/scopes, loyalty/benefits/rewards/voucher APIs, Aztec payload/render/brightness, Room cache, production `FLAG_SECURE` helper, backup/auth-state risk. Rotation/redemption lifetime remains runtime-tested only. |
-| P1 | Lufthansa | package to verify | Is a printable pass or issuer-provided pkpass/PDF available? What is stored offline? Are baggage/lounge/status views app-account-only? |
+| P1 | Lufthansa | `com.lufthansa.android.lufthansa` | **Static report complete:** OneID OAuth/PKCE/DPoP/Approov, server-issued HTML/PKPass/PDF boarding passes, M&M status/mileage read, service-card QR, deep links, screenshot/export limits. Live pass remains official-app only. |
+| P1 | Miles & More | `com.plannet.milesandmoreapp` | **Static report complete:** OAuth/PKCE/DPoP/Approov, Flutter secure storage, loyalty/statement surface, separate injected DB banking module (2-hour barcode belongs to banking). Attestation/client registration is the gate. |
+| P1 | Accor | `com.accor.appli.hybrid` | **Static report complete:** DaVinci/Ping OIDC without observed PKCE, exported redirect handler, Tink refresh token, GraphQL loyalty/bookings, PairIP/ThreatMetrix, Duve key handoff. Live passes/keys stay official. |
 | P1 | EVENTIM.Pass | package to verify | Screenshot/offline/transfer rules; static vs rotating; add-on and Kombiticket separation. |
 | P1 | Ticketmaster | package to verify | Moving-barcode interval; device binding; app-only restrictions; whether any static issuer document exists. |
-| P2 | Alipay / WeChat | `com.eg.android.AlipayGphone`, `com.tencent.mm` | Payer vs payee QR paths, wearable provisioning/offline claims, expiry/refresh, official SDK/deep-link surfaces. Never extract or replay payment credentials. |
+| P2 | Alipay / WeChat | `com.eg.android.AlipayGphone`, `com.tencent.mm` | Not present in the pulled artifacts, so **unanalyzed**. Payer vs payee QR paths, wearable provisioning/offline claims, expiry/refresh, official SDK/deep-link surfaces. Never extract or replay payment credentials. |
 | P2 | DB/airport/transit companion apps | as needed | Only for a concrete display/export question; do not expand into account automation. |
 
 Open-source projects are reviewed from source, not decompiled: Zügli,
@@ -107,8 +112,8 @@ Already available on the attached test device: DB Navigator, BahnBonus, Rail
 Planner, Lufthansa, Miles & More and Accor split sets (pulled outside git).
 The next artifact request is specifically:
 
-- the Lufthansa, Miles & More or Accor APK/split set if a deeper native view is
-  wanted; or
+- the EVENTIM.Pass or Ticketmaster APK/split set for the next deep view, or an
+  Alipay/WeChat artifact if payment-code behavior is in scope; or
 - an approved sacrificial test account and a spare device for Phase 0 OAuth/
   Motics checks. Never use the live BC100 account for those tests.
 

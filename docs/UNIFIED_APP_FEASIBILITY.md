@@ -97,8 +97,12 @@ before moving to C/D.
 | DB Navigator | Keycloak/OIDC login, profile, BahnBonus status, journey/trip models, ticket metadata, PDF/file sharing for some ticket types, deep links (`dbnav://…`, `www.bahn.de/app/ticket`, `/app/cancel`) | Bound tickets use device binding + Motics + signed ETIcore/Aztec; booking/payment/claims are large or closed; screenshots are conditionally blocked |
 | Rail Planner | Cognito bearer auth, `X-Device-ID`, pass/trip/travel models, exact image endpoints with barcode/security tokens, offline image DB behavior | Ticket/security are server-rendered images; periodic online rules; pass/device/redeem mutations; screenshot/KeyGuard controls |
 | BahnBonus | OpenID auth, loyalty/benefit/reward APIs, status/points models, Aztec voucher payload (`payload`, optional layers/error correction), ZXing render pattern, brightness helper | Redemption/cart/rewards are state-changing; app-only benefit proofs; code lifetime/rotation untested |
+| Lufthansa | OneID OAuth/PKCE/DPoP, M&M status/mileage read in the same session, server-issued HTML/PKPass/PDF boarding pass, service-card QR, deep-link catalogue | Approov/DPoP and attestation; live pass is official-app only; no local boarding-pass generation |
+| Miles & More | OAuth/PKCE/DPoP, loyalty status/points/statements, secure token storage | Approov/attestation and client registration; injected DB banking module is separate and its 2-hour barcode is not a loyalty artifact |
+| Accor | DaVinci/Ping OIDC, GraphQL loyalty/bookings, ALL loyalty card/Google Wallet pass, deep links | No PKCE observed, exported redirect handler, PairIP/ThreatMetrix; Duve room keys and live passes stay official |
 
-Detailed static evidence is in `re/*/REPORT.md`; the API/auth extraction is
+Detailed static evidence is in `re/*/REPORT.md` and
+`docs/research/review-lufthansa-miles-accor.md`; the API/auth extraction is
 in `docs/research/review-api-surface.md` and the implementation blueprint in
 `docs/research/review-tripdeck-blueprint.md`.
 

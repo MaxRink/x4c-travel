@@ -13,6 +13,7 @@ account, issuer call, payment or ticket action.
 | `review-ble-power.md` | BLE power/transfer budget | Reference |
 | `review-api-surface.md` | DB Navigator / Rail Planner / BahnBonus API and auth surface | Static; FLAG_SECURE claims corrected by the deeper report |
 | `review-deep-apk-integration.md` | Device identity, Motics, image tokens, issuer matrix; Lufthansa/Miles&More/Accor survey | Static; dynamic tests pending |
+| `review-lufthansa-miles-accor.md` | LH OneID/DPoP/Approov, M&M loyalty vs banking, Accor DaVinci/GraphQL; export and handoff matrix | Static; 10 test-account unknowns remain |
 | `review-tripdeck-blueprint.md` | TripDeck implementation design | Design; adapter code not started |
 | `review-open-questions-resolution.md` | 40+ open questions with verdicts and decisive tests | Authoritative resolution matrix |
 

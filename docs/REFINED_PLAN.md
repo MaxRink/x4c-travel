@@ -364,8 +364,10 @@ Additional rules:
 - APK/app research follows [`REVERSE_ENGINEERING.md`](REVERSE_ENGINEERING.md):
   static, user-supplied artifacts first; no live secrets. DB Navigator
   26.23.2, Rail Planner 54.11.0 and BahnBonus 3.9.0b2713381 have static
-  reports and an API-surface report; Lufthansa/Miles & More/Accor and the
-  payment apps are not deeply analyzed yet. Runtime OAuth/device-binding
+  reports and an API-surface report. Lufthansa, Miles & More and Accor now
+  have a deep static report (`docs/research/review-lufthansa-miles-accor.md`);
+  EVENTIM.Pass, Ticketmaster and the payment apps are not deeply analyzed.
+  No Alipay/WeChat artifact was pulled. Runtime OAuth/device-binding
   experiments remain untested.
 
 ### 4.5 Travel content rules
@@ -473,9 +475,9 @@ The user's Pixel was attached on 22 Dec 2026; DB Navigator 26.23.2, Rail
 Planner 54.11.0 and BahnBonus 3.9.0b2713381 split APKs were pulled and
 statically analyzed. Reports are in `re/*/REPORT.md` and
 `docs/research/review-api-surface.md`; the deep implementation design is in
-`docs/research/review-tripdeck-blueprint.md`. Lufthansa/Miles & More/Accor and
-Alipay/WeChat are still not deeply analyzed; dynamic OAuth/Motics tests are
-untested. The executable plan remains [`REVERSE_ENGINEERING.md`](REVERSE_ENGINEERING.md).
+`docs/research/review-tripdeck-blueprint.md`. Lufthansa/Miles & More/Accor
+have a deep static report; EVENTIM.Pass/Ticketmaster and Alipay/WeChat (no
+artifact) are still unanalyzed. Dynamic OAuth/Motics tests are untested. The executable plan remains [`REVERSE_ENGINEERING.md`](REVERSE_ENGINEERING.md).
 
 | Step | Target/artifact | Question | Gate/output |
 | --- | --- | --- | --- |
@@ -483,7 +485,8 @@ untested. The executable plan remains [`REVERSE_ENGINEERING.md`](REVERSE_ENGINEE
 | RE1 | DB Navigator (`de.hafas.android.db`) | Device binding/Motics, materialization, ticket model, PDF exceptions | **Static report done**; runtime enrollment/acceptance unknown |
 | RE2 | Interrail Rail Planner | Cognito/device, pass/ticket image endpoints, offline/lifecycle | **Static report done**; image/lifecycle runtime test pending |
 | RE3 | BahnBonus (`com.deutschebahn.bahnbonus`) | OIDC, loyalty/benefits/vouchers, Aztec/brightness/backup | **Static report done**; voucher lifetime/redemption pending |
-| RE4 | Lufthansa/EVENTIM/Ticketmaster | Issuer/static export vs app-only; rotating/offline rules; deep links | Next deep-analysis target |
+| RE4 | Lufthansa/Miles & More/Accor | Issuer/static export vs app-only; rotating/offline rules; deep links | **Static reports done**; live pass/key/attestation tests pending |
+| RE4b | EVENTIM.Pass/Ticketmaster | Static vs rotating, transfer, offline and screenshot rules | Next deep-analysis target |
 | RE5 | Alipay/WeChat/transit | Payer vs payee code paths, provisioning/offline claims, official handoff actions | Read-only matrix; never store/replay codes |
 
 All static analysis uses `tools/apk_inventory.sh` + `jadx`/`apkanalyzer` on
@@ -503,7 +506,7 @@ enter commits. An APK finding cannot by itself establish issuer acceptance.
 | D-05 | Data-tier consent: allow T1 personal ID given physical-theft caveat? Approve sleep persistence for which ID, if any? | User | T0 only; sleep Off |
 | D-06 | Available hardware/accounts: spare X4C? spare S3/M5Stick? Pixel? PPK2? 2D imager? accounts/issuer test access? | User | Mark unavailable; gates remain untested |
 | D-07 | Distribution intent: personal private build vs upstreamable public fork; license/notice approval | User | Local/private; no push |
-| D-08 | Deep-RE scope: Lufthansa/Miles & More/Accor/payment apps; sacrificial test account/spare device for dynamic OAuth/Motics tests | User | Static reports only; no live account or mutation |
+| D-08 | Deep-RE scope: EVENTIM.Pass/Ticketmaster/payment apps and a sacrificial test account/spare device for dynamic OAuth/attestation/Motics tests | User | Static reports only; no live account or mutation |
 | D-09 | Interrail purchase date/paper Pass availability; willingness to obtain legal advice on §7.8.2 | User | Mobile Pass = E; no code reproduction |
 
 T-0 dates once D-01 is set: feature freeze T-14, content freeze T-3, fallback
