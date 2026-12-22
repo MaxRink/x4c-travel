@@ -36,6 +36,22 @@ step" is not.** The realistic product is a new Android app, **TripDeck**, that:
 5. reads/writes a narrow API with **Bahnautomation**, which stays the source
    of truth for passenger-rights claims and deadlines.
 
+**Definitely buildable now:** local trips/legs/documents/imports, the claims
+and deadline view over Bahnautomation, official-app deep links, and a
+cable-first `bundle-v1` publisher for self-contained text/static cards.
+
+**Conditional on Phase 0 proofs:** read-only BahnBonus, Rail Planner and DB
+profile adapters. The blockers are OAuth redirect ownership
+(`bahnbonus://…`, `dbnav://…`), the BahnBonus static gateway client headers,
+Rail Planner device registration, and DB MOVAS/Motics enrollment — not Play
+Integrity alone.
+
+**Not feasible or not worth attempting:** reproducing a bound BC100 or Interrail
+mobile pass as an independent credential, native BahnBonus redemption, DB
+booking/payment, package/signature cloning, and any live bearer code on the
+X4C. The BC100 may use MOVAS rather than Motics, but it remains device-bound
+and the original stays required; that does not make it copyable.
+
 Reasons not to attempt a literal three-app clone first:
 
 - **DB Navigator** is a broad OTA/booking/payment app. Its ticket path depends
