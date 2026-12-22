@@ -28,6 +28,15 @@ class TestBundle(unittest.TestCase):
         with self.assertRaises(bundle.BundleError):
             bundle.parse_bundle(self.data, b"x" * 32)
 
+    def test_signed_times_round_trip(self):
+        root, assets = bundle.synthetic_assets(1)
+        root["created"] = -1
+        root["items"][0]["checked"] = -2
+        data = bundle.build_bundle(root, assets, KEY)
+        manifest, _ = bundle.parse_bundle(data, KEY)
+        self.assertEqual(manifest["created"], -1)
+        self.assertEqual(manifest["items"][0]["checked"], -2)
+
     def test_tamper(self):
         bad = bytearray(self.data)
         bad[-1] ^= 0x01

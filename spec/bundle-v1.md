@@ -109,7 +109,7 @@ The importer MUST reject or drop offending text rather than render it.
 | `role` | text | `details` or `symbol`. |
 | `width` | uint or null | Frame width in pixels, or null for UTF-8. |
 | `height` | uint or null | Frame height in pixels, or null for UTF-8. |
-| `size` | uint | Exact byte length in the envelope. 0–4 MiB total across assets. |
+| `size` | uint | Exact byte length of this asset in the envelope. Each asset is at most 4 MiB. |
 | `sha256` | bytes(32) | SHA-256 of the exact asset bytes. Integrity only. |
 
 Frame assets MUST be exactly `480 × 800` or `800 × 480` pixels and 48,000
@@ -117,6 +117,9 @@ bytes: row-major, one bit per pixel, most significant bit first, `1` = black,
 no row padding, no compression, no color tray. A text asset has `null`
 dimensions and MUST be valid UTF-8. The reader MUST reject clipping, dithering,
 interpolation, palette conversion, inversion, animation or unknown formats.
+
+The manifest plus the concatenated asset blob MUST NOT exceed 4 MiB. The
+16 KiB manifest cap applies separately, before allocation.
 
 ## 6. Revocations
 

@@ -104,7 +104,15 @@ def _text(value: object, field: str, limit: int = MAX_STRING) -> str:
 def _time(value: object, field: str) -> int | None:
     if value is None:
         return None
-    return _uint(value, field)
+    _require(isinstance(value, int) and not isinstance(value, bool), f"{field} must be an integer")
+    _require(-(1 << 63) <= value <= (1 << 63) - 1, f"{field} out of signed 64-bit range")
+    return value
+
+
+def _required_time(value: object, field: str) -> int:
+    result = _time(value, field)
+    _require(result is not None, f"{field} must not be null")
+    return result
 
 
 @dataclass(frozen=True)
@@ -161,7 +169,7 @@ def _validate_item(item: Mapping, *, asset_by_id: dict[bytes, Asset]) -> None:
     _require(item["authority"] in AUTHORITIES, f"bad authority {item['authority']}")
     _require(item["sensitivity"] in SENSITIVITIES, f"bad sensitivity {item['sensitivity']}")
     _require(item["status"] in STATUSES, f"bad status {item['status']}")
-    _uint(item["checked"], "checked")
+    _required_time(item["checked"], "checked")
     start = _time(item["start"], "start")
     end = _time(item["end"], "end")
     _time(item["refreshBy"], "refreshBy")
@@ -207,7 +215,7 @@ def validate_manifest(manifest: Mapping, assets: Mapping[bytes, Asset]) -> None:
     _id(manifest["sender"], "sender")
     _id(manifest["recipient"], "recipient")
     _uint(manifest["generation"], "generation", positive=True)
-    _uint(manifest["created"], "created")
+    _required_time(manifest["created"], "created")
     items = manifest["items"]
     descriptors = manifest["assets"]
     revoked = manifest["revoked"]
