@@ -173,8 +173,8 @@ The full evidence, URLs and access-failure notes are in
 [`research/review-hardware-firmware.md`](research/review-hardware-firmware.md),
 [`research/review-camera-furble.md`](research/review-camera-furble.md),
 [`research/review-travel-facts.md`](research/review-travel-facts.md),
-[`research/review-plan-coherence.md`](research/review-plan-coherence.md) and,
-when it lands, the BLE/power review.
+[`research/review-plan-coherence.md`](research/review-plan-coherence.md) and
+[`research/review-ble-power.md`](research/review-ble-power.md).
 
 ---
 

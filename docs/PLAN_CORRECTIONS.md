@@ -19,7 +19,7 @@ policies, capability tables) is retained. Full independent reviews are in
 | 5-minute live freshness vs 4 attempts/day | 5-minute rule only for live observation in same session; snapshot is “last checked”. | Refined §1, §2, §4.7 |
 | 45 s reveal | 15 s default + one explicit extension; bench-verify. | Refined §4.2 |
 | Camera G6 can pass with no physical capture (“if available”) | No body/capture = no G6; camera deferred. | Refined §3, §4.6 |
-| “Downstream has no source-change approval” | Explicit decision D-07 before push/fork; local baseline only. | Refined §6, `crosspoint-x4c/LOCAL-FORK.md` |
+| Distribution/fork intent unstated | Explicit decision D-07 before push/fork; local baseline only. | Refined §6, `crosspoint-x4c/LOCAL-FORK.md` |
 
 ## 2. Hardware and firmware
 
