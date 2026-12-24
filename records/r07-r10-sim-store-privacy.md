@@ -30,8 +30,9 @@
   `crosspoint-sim-view/.artifacts/travel-store-privacy/` and
   `.artifacts/travel-store-privacy-check.log`; host log `.artifacts/host-ctest.log`.
   Commands and limitations are in `test/travel_view/README.md` (reproduce
-  config added with `fb3b80b`; a later fix commit corrects the build command
-  and expands tests/guards).
+  config added with `fb3b80b`; review fixes in `c56a752b`, `fc169a6b`,
+  `d6e1a0e6`, `8de88833` correct the build command, harden state/auth/privacy
+  and expand tests/guards; see `r11-review-fixes.md`).
 - **Not done / still open:** serial input injection in the headless simulator
   (guard source-audited + host policy tested), real panel/optical/power soak,
   approved persistent sleep card/consent and low-power/revoked/time-uncertain
