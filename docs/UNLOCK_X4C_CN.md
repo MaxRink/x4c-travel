@@ -111,8 +111,8 @@ builds.
 
 1. Read <https://crosspointreader.com/unlocker> and download the official
    Xteink Unlocker for macOS from that page (source:
-   <https://github.com/crosspoint-reader/crosspoint-tools>). It is an
-   unsigned/notarized desktop app that runs a local hotspot and serves an OTA
+   <https://github.com/crosspoint-reader/crosspoint-tools>). It is a
+   signed desktop app that runs a local hotspot and serves an OTA
    update; it does **not** unlock USB flashing.
 2. In the Unlocker choose device **X4C**, Chinese region, and stable
    CrossPoint. Follow its hotspot instructions, then on the X4C open
