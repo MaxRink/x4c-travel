@@ -15,16 +15,23 @@
     and Back restores the same reader state (page/chapter/font/rotation).
   - `6f0780e` host/simulator regression coverage and documentation.
 - **Verification:** host `ctest` 1438/1438 passed (TravelStore 9/9,
-  TravelView 7/7, BundleV1 89/89). Headless simulator checks pass on
+  TravelView 7/7, BundleV1 89/89). Host fault tests cover revocation
+  tombstones, generation-floor rollback, corrupt slot/state fail-closed and
+  power-loss cuts; those tombstone/fault cases are host evidence, not
+  simulator cases. Headless simulator checks pass on
   `simulator_x4_classic_travel`, `..._uc8179_travel`, `..._uc8279_travel`,
   cover-grid `simulator_x4_pro_travel`, and stock `simulator_x4_classic`
-  for staged import/floor/revocation rollback, corrupt rejection/fail-closed,
-  sleep privacy in all modes, screenshot chord denial, exact reader restore,
-  and feature-off stock gating (no Travel strings/symbols/Home tile).
+  for staged import/floor advance, corrupt/stale staging rejection and cleanup,
+  corrupt active-slot fail-closed, sleep privacy in the exercised Quick Resume,
+  transparent and cover-transparent modes, screenshot chord denial, exact
+  reader restore, and feature-off stock gating (no Travel strings/symbols/Home
+  tile).
 - **Evidence:** ignored local artifacts under
   `crosspoint-sim-view/.artifacts/travel-store-privacy/` and
   `.artifacts/travel-store-privacy-check.log`; host log `.artifacts/host-ctest.log`.
-  Commands and limitations are in `test/travel_view/README.md`.
+  Commands and limitations are in `test/travel_view/README.md` (reproduce
+  config added with `fb3b80b`; a later fix commit corrects the build command
+  and expands tests/guards).
 - **Not done / still open:** serial input injection in the headless simulator
   (guard source-audited + host policy tested), real panel/optical/power soak,
   approved persistent sleep card/consent and low-power/revoked/time-uncertain
