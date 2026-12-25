@@ -28,7 +28,7 @@
   itinerary (`Berlin Hbf -> München Hbf`, both leg lines) and saved a 480x800
   BMP screenshot.
 - **Artifacts (ignored session temp):**
-  `tripdeck-x4c-interop/{tripdeck-preview.x4ct,android-reader-preview.png,x4c-travel-details.bmp,x4c-run.log,x4c-sdk-...}`.
+  `tripdeck-x4c-interop/{tripdeck-preview.x4ct,android-reader-preview.png,x4c-travel-details.bmp,x4c-run.log,x4c-sd/}`.
 - **Not done / gates:** no release-key enrollment, BLE `link-v1` transport,
   physical SD transfer/commit, verified trusted time on device, symbol/frame
   assets or live issuer data. The debug public test key must never be used for
