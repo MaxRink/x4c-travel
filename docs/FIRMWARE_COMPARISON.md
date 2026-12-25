@@ -101,17 +101,19 @@ not sufficient reasons to move our fork base.
 
 - CrossPoint fork branches: `feat/bundle-v1-decoder`, `feat/travel-sim-view`,
   `feat/travel-store-privacy` (pushed to `MaxRink/crosspoint-x4c`, which is
-  public).
-- The `x4c-travel` PlatformIO environment is added as a feature-gated overlay
+  public). Firmware commit `cd75cd7b` adds the `x4c-travel` PlatformIO
+  environment and durable `HalFile::sync()`.
+- The `x4c-travel` PlatformIO environment is a feature-gated overlay
   (`CROSSPOINT_TRAVEL_VIEW=1`) extending `x4c-gh_release`; default builds stay
-  feature-off and do not include Travel symbols/strings. See
-  `records/firmware-ready-20261225.md` for exact build/test results.
+  feature-off and contain no `TravelCore`/`TravelActivity` symbols. See
+  `records/firmware-ready-20261225.md` for exact build/test results and
+  checksums.
 - Hardware/panel/optical/power/BLE/camera gates in `docs/REFINED_PLAN.md`
   remain open. No physical flash was performed; no claim of hardware/optical
   verification is made.
-- `MaxRink/x4c-travel` contains only synthetic fixtures, planning/research,
-  specs and public test keys; it is safe to publish as a public repository
-  after the secret scan recorded with this review.
+- `MaxRink/x4c-travel` is public and contains only synthetic fixtures,
+  planning/research, specs and public test keys; its CI run `51811357971`
+  passed all stdlib matrix and optical jobs on 25 Dec 2026.
 
 ## Sources checked (25 Dec 2026)
 
