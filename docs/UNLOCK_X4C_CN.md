@@ -130,6 +130,18 @@ builds.
    verified X4C-compatible stock image. Do not flash an X3/X4 or X4 Pro
    backup. Treat this as a last resort, not a step to attempt casually.
 
+### Bootloader and full-flash note
+
+SD-card installs are app-only: they keep the original stock bootloader,
+partition table and NVS. The official Xteink X4C merged image
+(`Licorice 20261124-X4CLA-PROD-1124_135235_full-29A80203.bin`, SHA-256
+`8dba1f9ab695b394e1525ba9191a8e58c3f69e41574d6e9665305f357a2ab31d`) instead
+contains the bootloader at `0x0`, partition table at `0x8000` and app at
+`0x10000`; a full flash replaces all three and wipes NVS/otadata (including
+`hw_calib/screenType`). Do not use a foreign unit dump. See
+`records/bootloader-stock-image-20261225.md` for the parsed layout, hardware
+reports and the open USB/download-mode question.
+
 ## 4. After CrossPoint boots
 
 - Do not restore the stock firmware unless you have a verified X4C stock

@@ -26,6 +26,8 @@ its best architecture decisions. The original 70-page plan is preserved in
 4. `spec/bundle-v1.md` and `spec/link-v1.md` — frozen synthetic bundle and the
    provisional link contract.
 5. `docs/SOURCE_AUDIT.md` — source-register status and corrected links.
+6. `docs/FIRMWARE_COMPARISON.md` — X4C stock, Chinese/Global and alternative
+   firmware comparison for this purpose (checked 25 Dec 2026).
 
 ## Quick checks
 
