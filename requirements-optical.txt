@@ -3,5 +3,5 @@
 # using these results as bench evidence.
 Pillow>=10
 segno>=1.6
-aztec-code-generator>=1.1
+aztec-code-generator>=0.12
 zxing-cpp>=2.2

@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  stdlib:
+    name: Stdlib checks (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run host checks
+        run: |
+          python3 scripts/check.py
+          python3 scripts/verify_offline.py
+          python3 scripts/queue.py
+          python3 tools/check_sources.py
+      - name: Compile Python sources
+        run: python3 -m compileall -q src scripts tools tests
+
+  optical:
+    name: Optical fixtures and frame round-trips
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Install optional optical dependencies
+        run: python3 -m pip install --disable-pip-version-check -r requirements-optical.txt
+      - name: Verify optical dependencies are importable
+        run: python3 -c "import PIL, segno, aztec_code_generator, zxingcpp"
+      - name: Run full host checks with optical dependencies
+        run: python3 scripts/check.py
+      - name: Run optical frame round-trip tests
+        run: PYTHONPATH=src python3 -m unittest tests.test_frame -v
