@@ -54,11 +54,11 @@ back to the public simulator key.
 | `x4c-gh_release` (stock CrossPoint 2.1.0-era) | `firmware.bin` | 5,305,987 B flash used; SHA-256 `b6f8485db51c132a5b8c0e423a0d2bbd5e455ed55e19bfe04b31c23247619eb9` |
 | `x4c-travel` (feature-gated Travel overlay) | `firmware.bin` | 5,309,987 B flash used, 113,500 B RAM (34.6%); SHA-256 `80a2ab81d035724f4b9946ebd428305015afa031d2edfe6886f6f0c14335407e` |
 
-Artifact copy (outside git, session temp):
-`/private/var/folders/m8/pc34gn012lb8d1g7cxd9m1p40000gq/T/opencode/x4c-firmware-ready-20261225/`
-with `crosspoint-2.1.0-x4c-stock.bin`, `crosspoint-2.1.0-x4c-travel.bin` and
-`SHA256SUMS.txt`. These are app-only `firmware.bin` artifacts; they are not
-merged bootloader/partition images and were not flashed.
+Artifact copy (outside git, session temp directory
+`x4c-firmware-ready-20261225/`): `crosspoint-2.1.0-x4c-stock.bin`,
+`crosspoint-2.1.0-x4c-travel.bin`, `SHA256SUMS.txt`, simulator binaries and
+the verification logs. These are app-only `firmware.bin` artifacts; they are
+not merged bootloader/partition images and were not flashed.
 
 Feature gating check on ELF symbols: stock `x4c-gh_release` contains
 0 `TravelCore`/`TravelActivity` symbols; `x4c-travel` contains 21.
